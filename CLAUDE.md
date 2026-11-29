@@ -7,7 +7,8 @@ check this file first.
 0. **Budget: free tools only.** She's on Skool's $9 Hobby plan (no Pro, no Skool Zapier plugin) and can't pay for other tools.
    Check a feature works on a free plan before suggesting it.
    **Payments: use Whop for everything for now** (Stripe sign-in is blocked, Nov 22 2026). The /shop buy button accepts
-   whop.com or Stripe links (Worker vars NSO_LINK_BF / NSO_LINK_FULL); none is set yet, so buying is closed.
+   whop.com or Stripe links (Worker vars NSO_LINK_BF / NSO_LINK_FULL). NSO_LINK_BF = Whop $97 plan_Sml43bcCUIPzW (set Nov 29).
+   NSO_LINK_FULL ($197, from Dec 1) is NOT set: without it the button falls back to /shop#price (she hates that loop).
 1. **The free class ("Build Your AI Agent") is weekly, but on a DIFFERENT day each week, chosen by Anisia.**
    Never set a repeating day/time. The site reads a list of dates (`SESS_LIST` in the thenailbawse-official Worker).
 2. **The free class is for anyone in beauty:** beauty pros, salon/suite owners, beauty creators, DIY beauty creators.
