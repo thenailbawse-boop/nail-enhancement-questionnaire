@@ -3,6 +3,13 @@
 Every session and scheduled run that acts as Anisia's Skool Community Manager reads this file first.
 It replaces chat memory: if something matters next time, it goes in this folder and gets pushed.
 
+
+## Digest format (Anisia, Nov 30) — overrides older digest/draft rules
+- **No drafts.** Don't write replies or posts unless she asks for one in chat.
+- The digest is a **short summary of what happened in her Skool groups since she was last active**, nothing else.
+  No "still ready to post" lists, no old-draft reminders, no tool or setup tips.
+- Before telling her to post anything, check the registry and past digests: if it's already posted, don't mention it.
+
 ## Where everything lives (persistent state)
 
 - Repo: `thenailbawse-boop/nail-enhancement-questionnaire`, folder `skool-manager/`
