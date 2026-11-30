@@ -8,6 +8,7 @@ It replaces chat memory: if something matters next time, it goes in this folder 
 - **No drafts.** Don't write replies or posts unless she asks for one in chat.
 - The digest is a **short summary of what happened in her Skool groups since she was last active**, nothing else.
   No "still ready to post" lists, no old-draft reminders, no tool or setup tips.
+- **Never clear, skip or delete her saved drafts** unless she asks. Keep them; just don't list them in digests.
 - Before telling her to post anything, check the registry and past digests: if it's already posted, don't mention it.
 
 ## Where everything lives (persistent state)

@@ -294,7 +294,7 @@
       "snippet": "Praised putting networking, follow-ups and content planning in one workspace.",
       "priority": 2,
       "reply_status": "needs_verification",
-      "status": "skipped",
+      "status": "queued_for_user",
       "draft_text": "Minami, thank you for noticing that part! Keeping networking, follow-ups and content planning in one place was the whole point. I didn't want the follow-through to depend on my memory after the event. What's the piece you usually lose track of after you meet people?",
       "user_edit": null,
       "publish_confirmation": null,
@@ -304,6 +304,12 @@
           "from": "queued_for_user",
           "to": "skipped",
           "note": "Anisia Nov 30: doesn't want drafts; summary only"
+        },
+        {
+          "at": "2026-11-30T15:01:31Z",
+          "from": "skipped",
+          "to": "queued_for_user",
+          "note": "Restored Nov 30: Anisia did not ask to clear drafts"
         }
       ]
     },
@@ -320,7 +326,7 @@
       "snippet": "Emphasized the follow-up tracker and nurturing relationships over time.",
       "priority": 2,
       "reply_status": "needs_verification",
-      "status": "skipped",
+      "status": "queued_for_user",
       "draft_text": "Yes, Gladys! Collecting contacts is the easy part. Nurturing the relationship after the event is where the value actually is, so the follow-up tracker got its own spot instead of living in my head. How do you keep up with people after you first connect?",
       "user_edit": null,
       "publish_confirmation": null,
@@ -330,6 +336,12 @@
           "from": "queued_for_user",
           "to": "skipped",
           "note": "Anisia Nov 30: doesn't want drafts; summary only"
+        },
+        {
+          "at": "2026-11-30T15:01:31Z",
+          "from": "skipped",
+          "to": "queued_for_user",
+          "note": "Restored Nov 30: Anisia did not ask to clear drafts"
         }
       ]
     },
@@ -346,7 +358,7 @@
       "snippet": "Called the follow-up system the must-have.",
       "priority": 2,
       "reply_status": "needs_verification",
-      "status": "skipped",
+      "status": "queued_for_user",
       "draft_text": "Anne, you said it! The event-day impression is just the door opening. The follow-up is where the relationship actually gets built, so that's the part I refused to leave to chance.",
       "user_edit": null,
       "publish_confirmation": null,
@@ -356,6 +368,12 @@
           "from": "queued_for_user",
           "to": "skipped",
           "note": "Anisia Nov 30: doesn't want drafts; summary only"
+        },
+        {
+          "at": "2026-11-30T15:01:31Z",
+          "from": "skipped",
+          "to": "queued_for_user",
+          "note": "Restored Nov 30: Anisia did not ask to clear drafts"
         }
       ]
     },
@@ -372,7 +390,7 @@
       "snippet": "Appreciated building with intention; wished her good connections.",
       "priority": 5,
       "reply_status": "needs_verification",
-      "status": "skipped",
+      "status": "queued_for_user",
       "draft_text": "Thank you, Jeliza! Building with intention is the assignment. I appreciate you 💗",
       "user_edit": null,
       "publish_confirmation": null,
@@ -382,6 +400,12 @@
           "from": "queued_for_user",
           "to": "skipped",
           "note": "Anisia Nov 30: doesn't want drafts; summary only"
+        },
+        {
+          "at": "2026-11-30T15:01:31Z",
+          "from": "skipped",
+          "to": "queued_for_user",
+          "note": "Restored Nov 30: Anisia did not ask to clear drafts"
         }
       ]
     },
@@ -399,7 +423,7 @@
       "snippet": "Nov 18: \"@Anisia Burroughs Nooooooo. No worries, it happens. Girl friend, I so happy that the feedback was soooo good. The in...\" (email cuts off). Nov 17: \"I'm excited to see you in the room ✨\"",
       "priority": 1,
       "reply_status": "needs_verification",
-      "status": "skipped",
+      "status": "queued_for_user",
       "draft_text": "Felicia, thank you for the grace and for cheering me on 💗 That feedback meant so much to me, and so does having you in my corner.",
       "user_edit": null,
       "publish_confirmation": null,
@@ -409,6 +433,12 @@
           "from": "queued_for_user",
           "to": "skipped",
           "note": "Anisia Nov 30: doesn't want drafts; summary only"
+        },
+        {
+          "at": "2026-11-30T15:01:31Z",
+          "from": "skipped",
+          "to": "queued_for_user",
+          "note": "Restored Nov 30: Anisia did not ask to clear drafts"
         }
       ],
       "note": "Email shows only the start of her comment. Read the full comment before replying and adjust if the rest asks a question."
@@ -464,7 +494,7 @@
       "snippet": "\"Make sure ALL your content points people to ONE…\" (email cuts off)",
       "priority": 2,
       "reply_status": "needs_verification",
-      "status": "skipped",
+      "status": "queued_for_user",
       "draft_text": "This landed right on time, Tiff! I just moved every link I have under thenailbawse.com this week, and it already feels easier to tell people exactly where to go. One link, one home base. Saving this one 💗",
       "user_edit": null,
       "publish_confirmation": null,
@@ -474,6 +504,12 @@
           "from": "queued_for_user",
           "to": "skipped",
           "note": "Anisia Nov 30: doesn't want drafts; summary only"
+        },
+        {
+          "at": "2026-11-30T15:01:31Z",
+          "from": "skipped",
+          "to": "queued_for_user",
+          "note": "Restored Nov 30: Anisia did not ask to clear drafts"
         }
       ],
       "note": "Optional comment on Tiff's post; ties to D-006. Video not watched."
@@ -484,7 +520,7 @@
       "source_type": "gmail_skool_notification",
       "source_url": "https://www.skool.com/ai-automation-scaling-6959",
       "reply_status": "needs_verification",
-      "status": "skipped",
+      "status": "queued_for_user",
       "user_edit": null,
       "publish_confirmation": null,
       "history": [
@@ -493,6 +529,12 @@
           "from": "queued_for_user",
           "to": "skipped",
           "note": "Anisia Nov 30: doesn't want drafts; summary only"
+        },
+        {
+          "at": "2026-11-30T15:01:31Z",
+          "from": "skipped",
+          "to": "queued_for_user",
+          "note": "Restored Nov 30: Anisia did not ask to clear drafts"
         }
       ],
       "id": "D-008",
@@ -511,7 +553,7 @@
       "source_type": "gmail_skool_notification",
       "source_url": "https://www.skool.com/ai-automation-scaling-6959",
       "reply_status": "needs_verification",
-      "status": "skipped",
+      "status": "queued_for_user",
       "user_edit": null,
       "publish_confirmation": null,
       "history": [
@@ -520,6 +562,12 @@
           "from": "queued_for_user",
           "to": "skipped",
           "note": "Anisia Nov 30: doesn't want drafts; summary only"
+        },
+        {
+          "at": "2026-11-30T15:01:31Z",
+          "from": "skipped",
+          "to": "queued_for_user",
+          "note": "Restored Nov 30: Anisia did not ask to clear drafts"
         }
       ],
       "id": "D-009",
@@ -545,7 +593,7 @@
       "snippet": "\"That's what community is all about - growing together, sharing knowledge, and…\" (email cuts off)",
       "priority": 1,
       "reply_status": "needs_verification",
-      "status": "skipped",
+      "status": "queued_for_user",
       "draft_text": "Exactly, Jeliza! Growing together is the whole point. Thank you for showing up for me in the comments 💗",
       "user_edit": null,
       "publish_confirmation": null,
@@ -555,6 +603,12 @@
           "from": "queued_for_user",
           "to": "skipped",
           "note": "Anisia Nov 30: doesn't want drafts; summary only"
+        },
+        {
+          "at": "2026-11-30T15:01:31Z",
+          "from": "skipped",
+          "to": "queued_for_user",
+          "note": "Restored Nov 30: Anisia did not ask to clear drafts"
         }
       ],
       "note": "Read her full comment first. No links here (Social Club rule 2)."
@@ -572,7 +626,7 @@
       "snippet": "\"You don't need more pitches. You need more of what's working.\"",
       "priority": 2,
       "reply_status": "not_applicable",
-      "status": "skipped",
+      "status": "queued_for_user",
       "draft_text": "Did this check on mine 👀 About 30 pitches in the last few weeks. Generic \"let me teach your members\" emails: crickets. Pitches where I named an episode the show already did and offered one real client question to break down: TWO yeses this week. So I'm cutting the generic ones and doing more of the specific ones. Thank you for this one, Tiff 💗",
       "user_edit": null,
       "publish_confirmation": null,
@@ -588,6 +642,12 @@
           "from": "queued_for_user",
           "to": "skipped",
           "note": "Anisia Nov 30: doesn't want drafts; summary only"
+        },
+        {
+          "at": "2026-11-30T15:01:31Z",
+          "from": "skipped",
+          "to": "queued_for_user",
+          "note": "Restored Nov 30: Anisia did not ask to clear drafts"
         }
       ],
       "note": "Numbers from operations/opportunities.json (Nov 22). No organizations named."
@@ -669,7 +729,7 @@
       "snippet": "\"Congratulations,\" (rest of comment not shown in email)",
       "priority": 2,
       "reply_status": "needs_verification",
-      "status": "skipped",
+      "status": "queued_for_user",
       "draft_text": "Thank you, Dave!! 💗 Still pinching myself. Appreciate you cheering me on in here.",
       "user_edit": null,
       "publish_confirmation": null,
@@ -679,6 +739,12 @@
           "from": "queued_for_user",
           "to": "skipped",
           "note": "Anisia Nov 30: doesn't want drafts; summary only"
+        },
+        {
+          "at": "2026-11-30T15:01:32Z",
+          "from": "skipped",
+          "to": "queued_for_user",
+          "note": "Restored Nov 30: Anisia did not ask to clear drafts"
         }
       ],
       "note": "Email shows only the start of his comment; glance at the full comment before replying. No links (rule 2)."
@@ -696,7 +762,7 @@
       "snippet": "\"In this clip I show you how I personally fired Base44 and Viktor...\"",
       "priority": 2,
       "reply_status": "needs_verification",
-      "status": "skipped",
+      "status": "queued_for_user",
       "draft_text": "This came right on time 😅 I just canceled my Klaviyo plan this week, right before it renewed. I was paying for a tool I'd already replaced with free ones. Now I check every subscription against one question: am I actually using this, or am I just scared to let it go? Thank you for this one, Tiff 💗",
       "user_edit": null,
       "publish_confirmation": null,
@@ -706,6 +772,12 @@
           "from": "queued_for_user",
           "to": "skipped",
           "note": "Anisia Nov 30: doesn't want drafts; summary only"
+        },
+        {
+          "at": "2026-11-30T15:01:32Z",
+          "from": "skipped",
+          "to": "queued_for_user",
+          "note": "Restored Nov 30: Anisia did not ask to clear drafts"
         }
       ],
       "note": "Email shows only the post's first line; watch the clip before commenting. Klaviyo fact: Anisia asked to cancel it Nov 24 in this chat."
@@ -723,7 +795,7 @@
       "snippet": "\"Look at you, Anisia! 🔥\"",
       "priority": 2,
       "reply_status": "needs_verification",
-      "status": "skipped",
+      "status": "queued_for_user",
       "draft_text": "Anne!! 🥹💗 Thank you! Two months ago I couldn't get a reply to save my life, so this one feels extra sweet.",
       "user_edit": null,
       "publish_confirmation": null,
@@ -733,6 +805,12 @@
           "from": "queued_for_user",
           "to": "skipped",
           "note": "Anisia Nov 30: doesn't want drafts; summary only"
+        },
+        {
+          "at": "2026-11-30T15:01:32Z",
+          "from": "skipped",
+          "to": "queued_for_user",
+          "note": "Restored Nov 30: Anisia did not ask to clear drafts"
         }
       ],
       "note": "No links (rule 2)."
@@ -892,6 +970,14 @@
       "original": null,
       "user_edit": null,
       "note": "Anisia: no drafts. Digest = short summary of what happened in Skool since she was last active, nothing else. She already posted D-012; check registry/past info before asking her to post something."
+    },
+    {
+      "at": "2026-11-30T15:10:00Z",
+      "draft_id": null,
+      "action": "correction",
+      "original": null,
+      "user_edit": null,
+      "note": "Anisia: never clear/skip her drafts unless she asks. Keep them saved; just don't list them in digests."
     }
   ],
   "post_ideas": [
