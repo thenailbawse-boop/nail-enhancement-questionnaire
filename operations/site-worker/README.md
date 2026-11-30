@@ -56,3 +56,6 @@ Classes are weekly, but **on a different day each week, chosen by Anisia**. Neve
 ## Class dates (Nov 27, 2026)
 - SESS_LIST now = Tue Nov 24 5 PM PT + Sun Nov 29 5 PM PT (encore, 1796000400000). Google Calendar event fhqrfva8n9ao1h9q94o6i4dves.
 - Decisions: product name is "Never Start Over" (not "...Again"); OK to post her "why" story (200+ clients, mom on hospice).
+- Nov 30: added Wed Dec 2, 2026 5 PM PT (1796259600000). Calendar event j050c8aqekq226j9veb9ei2j6c.
+  Per-class topic now lives in the LIVE funnel.js as `const TOPICS = { <ms>: "..." }` (shown under the title on /webinar).
+  The repo's funnel.template.js does NOT have TOPICS yet: add it there before rebuilding funnel.js, or the topic disappears.
