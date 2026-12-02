@@ -827,6 +827,46 @@
         }
       ],
       "note": "No links (rule 2)."
+    },
+    {
+      "created_at": "2026-12-02T07:30:00Z",
+      "source_type": "anisia_request",
+      "author": "Anisia",
+      "reply_status": "not_applicable",
+      "status": "queued_for_user",
+      "user_edit": null,
+      "publish_confirmation": null,
+      "history": [],
+      "priority": 1,
+      "source_url": "",
+      "source_ref": "Anisia in chat Dec 2",
+      "snippet": "2 UGC collabs; 1st shipment delivered; drafting 2nd; unpaid, gifted + affiliate links/codes",
+      "id": "D-017",
+      "community": "AI Automation Club",
+      "dedupe_key": "ai automation club|new post|ugc collabs|2026-12-02",
+      "conversation": "New post: two UGC collaborations + 4 testimony ways",
+      "draft_text": "TITLE: TWO UGC COLLABS 😭💗 (and how I'm promoting them)\n\nY'all. I landed TWO UGC collaborations!\n📦 The first shipment was delivered today, and I'm editing the content right now.\n✍🏽 I'm drafting my responses for the second one.\n\nReal talk: they're unpaid. I get free product in exchange for promotion, plus my own affiliate links and codes. So every post I make can actually earn.\n\nThe \"promote with testimonies\" lesson came right on time. Here's how I'm using all 4:\n1. Be my own testimony. I'm showing how the product works in MY routine, because I won't push something I don't believe in.\n2. Buyer testimonies. Once people use my code, I'll share how it worked for them.\n3. My affiliate reason. On video, I'm saying exactly WHY I'm pumping this product, then \"get in while you can.\"\n4. No buyers yet? Character testimonies. Somebody somewhere has something good to say about me, and I'm using it.\n\nWho else is doing UGC or affiliate deals? What was the first testimony you posted?",
+      "note": "Draft only, she posts. Add Tiff credit if the testimonies lesson was hers."
+    },
+    {
+      "created_at": "2026-12-02T07:30:00Z",
+      "source_type": "anisia_request",
+      "author": "Anisia",
+      "reply_status": "not_applicable",
+      "status": "queued_for_user",
+      "user_edit": null,
+      "publish_confirmation": null,
+      "history": [],
+      "priority": 1,
+      "source_url": "",
+      "source_ref": "Anisia in chat Dec 2",
+      "snippet": "2 UGC collabs; 1st shipment delivered; drafting 2nd; unpaid, gifted + affiliate links/codes",
+      "id": "D-018",
+      "community": "The Social Club",
+      "dedupe_key": "the social club|new post|ugc collabs|2026-12-02",
+      "conversation": "New post (BIG WINS IN THE CLUB): two UGC collaborations",
+      "draft_text": "TITLE: BIG WIN: I landed TWO UGC collaborations 😭💗\n\nY'all, I had to share this with my Social Club family.\n\nI landed two UGC collaborations! My first shipment was delivered today, and I'm editing the content now. Next up, I'm writing back to the second brand.\n\nThey're gifted collabs, so I get free product to create with. The part I'm most excited about: making content about products I actually believe in, and showing what really happens when I use them.\n\nAnyone else doing UGC? What's one thing you wish you knew before your first collab? 💗",
+      "note": "Draft only. No links, codes or brand promo (rule 2)."
     }
   ],
   "publish_log": [
