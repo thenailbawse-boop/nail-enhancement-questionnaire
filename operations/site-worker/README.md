@@ -59,3 +59,4 @@ Classes are weekly, but **on a different day each week, chosen by Anisia**. Neve
 - Nov 30: added Wed Dec 2, 2026 5 PM PT (1796259600000). Calendar event j050c8aqekq226j9veb9ei2j6c.
   Per-class topic now lives in the LIVE funnel.js as `const TOPICS = { <ms>: "..." }` (shown under the title on /webinar).
   The repo's funnel.template.js does NOT have TOPICS yet: add it there before rebuilding funnel.js, or the topic disappears.
+- Dec 2: moved that class to Sun Dec 6, 2026 4 PM PT (1796601600000); TOPICS key moved too. Same calendar event, new time.
