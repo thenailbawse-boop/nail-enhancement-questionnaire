@@ -82,13 +82,13 @@
       zones.appendChild(s);
     });
     $("final").hidden = false; $("clockbar").hidden = false;
-    setTicker(["Free live class", ev.title, fmtParts(ev.startUtc, ev.tz, { weekday: "short", month: "short", day: "numeric" }), time(ev.startUtc, ev.tz), "Live on Google Meet", "Bring your DMs"]);
+    setTicker(["Free live class", ev.title, fmtParts(ev.startUtc, ev.tz, { weekday: "short", month: "short", day: "numeric" }), time(ev.startUtc, ev.tz), "Live on Google Meet", "Bring a raw video"]);
     document.title = ev.title + " | Free Live Class with The Nail Bawse";
     Array.prototype.forEach.call($("picker").children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.id === ev.id)); });
     tick(); if (!timer) timer = setInterval(tick, 1000);
   }
 
-  setTicker(["Free live class", "Build Your AI Agent", "For anyone in beauty", "Live on Google Meet", "Bring your DMs"]);
+  setTicker(["Free live class", "Build Your AI Agent", "For anyone in beauty", "Live on Google Meet", "Bring a raw video"]);
 
   fetch("/api/events").then(function (r) { return r.json(); }).then(function (data) {
     events = (data && data.events) || [];
@@ -148,7 +148,7 @@
     }, { threshold: 0.3 });
     io.observe($("dmPhone")); document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
   } else { playChat(); document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("show"); }); }
-  $("approveBtn").addEventListener("click", function () { this.textContent = "Sent ✓"; this.classList.add("sent"); this.previousElementSibling.textContent = "Approved by you"; });
+  $("approveBtn").addEventListener("click", function () { this.textContent = "Approved ✓"; this.classList.add("sent"); this.previousElementSibling.textContent = "Approved by you"; });
 
   // ---------- Sticky notes ----------
   var notes = document.querySelectorAll(".note-card");

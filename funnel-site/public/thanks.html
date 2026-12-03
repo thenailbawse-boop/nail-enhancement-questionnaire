@@ -51,13 +51,13 @@
 
   <article class="step-card">
     <span class="step-n" id="n3">03</span>
-    <div><h3>Pick the DM you're done answering</h3>
+    <div><h3>Pick the content you're done editing</h3>
     <p>We'll build your agent around it live. Tap one:</p>
     <div class="pick" id="pick">
-      <button type="button" aria-pressed="false">"How much is a…?"</button>
-      <button type="button" aria-pressed="false">"Do you have anything…?"</button>
-      <button type="button" aria-pressed="false">Deposit &amp; late policy</button>
-      <button type="button" aria-pressed="false">Aftercare questions</button>
+      <button type="button" aria-pressed="false">Reels &amp; TikToks</button>
+      <button type="button" aria-pressed="false">Before &amp; after photos</button>
+      <button type="button" aria-pressed="false">Captions &amp; hooks</button>
+      <button type="button" aria-pressed="false">Tutorials &amp; how-tos</button>
     </div>
     <p class="script small" id="pickNote" aria-live="polite"></p></div>
   </article>
@@ -95,7 +95,7 @@
   document.querySelectorAll("#pick button").forEach(function (b) {
     b.addEventListener("click", function () {
       document.querySelectorAll("#pick button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      $("pickNote").textContent = "Got it. Bring a real example of that DM to class.";
+      $("pickNote").textContent = "Got it. Bring a raw example of that to class.";
     });
   });
 

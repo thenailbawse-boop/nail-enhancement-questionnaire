@@ -35,7 +35,8 @@ async function asset(name, env) {
     "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin" } });
 }
 function json(obj, status) { return new Response(JSON.stringify(obj), { status: status || 200, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } }); }
-function evFor(t, h) { return { id: "s" + t, title: TITLE, startUtc: new Date(t).toISOString(), tz: TZ, durationMin: Math.round(h.DUR / 60000), description: "", joinUrl: h.ZOOM }; }
+const TOPICS = { 1796601600000: "This week: build an AI agent that edits your content for you. Turn the videos and photos you already make into ready-to-post content, without spending hours editing." };
+function evFor(t, h) { return { id: "s" + t, title: TITLE, startUtc: new Date(t).toISOString(), tz: TZ, durationMin: Math.round(h.DUR / 60000), description: (TOPICS[t] || ""), joinUrl: h.ZOOM }; }
 function tFromId(id, h) {
   const m = /^s(\d{12,14})$/.exec(String(id || "")); if (!m) return null;
   const t = Number(m[1]); const n = h.nextSession(t - h.DUR + 1); return n === t ? t : null;
