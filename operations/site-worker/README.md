@@ -60,3 +60,6 @@ Classes are weekly, but **on a different day each week, chosen by Anisia**. Neve
   Per-class topic now lives in the LIVE funnel.js as `const TOPICS = { <ms>: "..." }` (shown under the title on /webinar).
   The repo's funnel.template.js does NOT have TOPICS yet: add it there before rebuilding funnel.js, or the topic disappears.
 - Dec 2: moved that class to Sun Dec 6, 2026 4 PM PT (1796601600000); TOPICS key moved too. Same calendar event, new time.
+- Dec 3: /webinar copy rewritten for "AI agent that edits your content" (demo chat, menu, steps, before/after, roll call,
+  thanks-page step 3). funnel.js now pins commit 8fdba21; live funnel.js was patched (MANIFEST + COMMIT only) and keeps TOPICS.
+  When the weekly topic changes, the page copy in funnel-site/public/ needs a matching rewrite.

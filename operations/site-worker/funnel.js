@@ -3,8 +3,8 @@
 // Routes: /webinar, /webinar/thanks, /registration (redirect), /webinar-assets/*, /api/events, /api/register, /api/ics. Sign-ups go to the same D1 "signups" table.
 // Page files live in the repo at a pinned commit (dist/). The first request fetches each one, checks its
 // SHA-256 against MANIFEST, and keeps it in the NB_WEBINAR KV namespace; later requests are served from KV.
-const MANIFEST = {"index":{"f":"index.html","t":"text/html; charset=utf-8","s":"5bf1f570e12095992cd7f162f5d95474a565856dad35227aae98894262037c6c"},"thanks":{"f":"thanks.html","t":"text/html; charset=utf-8","s":"b05817b037587b1a8585893b5f0b948aaad2ace45dd646342301accffc785479"},"funnel.css":{"f":"funnel.css","t":"text/css; charset=utf-8","s":"76bbd3479a2fcf1fb942321f528076b594d4ea5f290e5c9d3d75aff210399fa2"},"app.js":{"f":"app.js","t":"text/javascript; charset=utf-8","s":"289d37c059f73a5c734ff2747892ee2dbd0513971d98c96dcfec893ea54a7de1"},"card.js":{"f":"card.js","t":"text/javascript; charset=utf-8","s":"381d20f6ffe37b61faccd6995f920c76bfe9f4fdc0ed6ab47c10742e932c2ca9"}};
-const COMMIT = "977a08bd2b78960d25dc61fec904159ac2698aef";
+const MANIFEST = {"index":{"f":"index.html","t":"text/html; charset=utf-8","s":"204730359fe1b10c15ebaeffe5139cca1e35044621573845529fa90790fe63e0"},"thanks":{"f":"thanks.html","t":"text/html; charset=utf-8","s":"ef44ecdb5a6a9c767b19e25f6155fb80db4da00efddcff8ab494295afb830a31"},"funnel.css":{"f":"funnel.css","t":"text/css; charset=utf-8","s":"76bbd3479a2fcf1fb942321f528076b594d4ea5f290e5c9d3d75aff210399fa2"},"app.js":{"f":"app.js","t":"text/javascript; charset=utf-8","s":"99f0e37c1f9702bd3480fa074f7b230f3942a0e14e7ec74402993a45007467bf"},"card.js":{"f":"card.js","t":"text/javascript; charset=utf-8","s":"381d20f6ffe37b61faccd6995f920c76bfe9f4fdc0ed6ab47c10742e932c2ca9"}};
+const COMMIT = "8fdba210c5681d4eb067de4d7e28b693529f33a7";
 const SOURCES = ["https://cdn.jsdelivr.net/gh/thenailbawse-boop/nail-enhancement-questionnaire@" + COMMIT + "/operations/site-worker/dist/",
                  "https://raw.githubusercontent.com/thenailbawse-boop/nail-enhancement-questionnaire/" + COMMIT + "/operations/site-worker/dist/"];
 const TITLE = "Build Your AI Agent";
@@ -35,7 +35,8 @@ async function asset(name, env) {
     "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin" } });
 }
 function json(obj, status) { return new Response(JSON.stringify(obj), { status: status || 200, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } }); }
-function evFor(t, h) { return { id: "s" + t, title: TITLE, startUtc: new Date(t).toISOString(), tz: TZ, durationMin: Math.round(h.DUR / 60000), description: "", joinUrl: h.ZOOM }; }
+const TOPICS = { 1796601600000: "This week: build an AI agent that edits your content for you. Turn the videos and photos you already make into ready-to-post content, without spending hours editing." };
+function evFor(t, h) { return { id: "s" + t, title: TITLE, startUtc: new Date(t).toISOString(), tz: TZ, durationMin: Math.round(h.DUR / 60000), description: (TOPICS[t] || ""), joinUrl: h.ZOOM }; }
 function tFromId(id, h) {
   const m = /^s(\d{12,14})$/.exec(String(id || "")); if (!m) return null;
   const t = Number(m[1]); const n = h.nextSession(t - h.DUR + 1); return n === t ? t : null;
