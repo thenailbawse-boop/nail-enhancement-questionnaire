@@ -59,7 +59,8 @@ communities:
     automation:
       zapier_skool_app: "NOT USABLE: Skool's Zapier plugin needs the $99 Pro plan. Dropped Nov 20."
       free_path: "Gmail notifications -> daily digest with copy-paste welcomes/replies/posts; join link on her site and emails; pinned Start Here post + lesson."
-      rule: "Never browser-automate Skool or post/DM as her (Skool platform policy)."
+      rule: "Claude may post for her only through her own logged-in browser when she asks (see skool-manager/CLAUDE.md). No scraping, no mass DMs."
+    claude_role: "Skool manager for Beauty Bawse Club (Anisia, Dec 5, 2026). Pre-launch, 0 members."
   - name: The Bawse Club / The Bawse Collective
     url: null
     role: planned
