@@ -105,11 +105,11 @@ def build_index():
              '<div class="price">$97 <small>Black Friday · Nov 27–30</small></div><p>Regular price $197 from December 1.</p><a class="button button--primary" href="/shop">See Never Start Over' + ARR + '</a></article>'
              '<article class="card"><p class="eyebrow">Community on Skool</p><h3>Beauty Bawse Club</h3><p>Business conversations, professional positioning, shared learning and practical resources for people working in beauty who want support beyond the next appointment.</p>'
              '<div class="price">$37 <small>per month</small></div><p>Live calls, courses, templates and beauty business education.</p><a class="button button--primary" href="/community">Join the club' + ARR + '</a></article>'
-             '<article class="card"><p class="eyebrow">Private support</p><h3>AI working session</h3><p>A 60-minute session to define a repetitive task, map a practical solution and build or outline your first AI business assistant.</p>'
-             '<div class="price">$150 <small>per session</small></div><p>Custom apps and websites are quoted separately.</p><a class="button button--primary" href="/resources/sessions">See session details' + ARR + '</a></article>'
+             '<article class="card"><p class="eyebrow">Private support</p><h3>Paid 1:1 call</h3><p>A 60-minute working session to define a repetitive task, map a practical solution and build or outline your first AI business assistant.</p>'
+             '<div class="price">$150 <small>60 minutes</small></div><p>Not sure yet? Start with a free 30-minute call.</p><a class="button button--primary" href="/book/paid">Book the paid call' + ARR + '</a></article>'
              '</div></div></section>')
     body += band("START FREE", "You are <em>the asset.</em>", "Get the free guide to finding the business bottleneck that's slowing you down, and using your expertise more intentionally.", "Get the free guide", "/resources/free")
-    frag("resources/index.html", "Free Resources | The Nail Bawse™",
+    frag("resources/index.html", "Free Beauty Business Tools, AI Guides & Training | The Nail Bawse",
          "Free beauty business education from The Nail Bawse: pricing, marketing, AI workflows and systems for beauty professionals, plus a free live class.", body)
 
 
@@ -143,8 +143,7 @@ def build_learn():
 def build_sessions():
     body = hero("PRIVATE EDUCATION AND IMPLEMENTATION", "Build your first <em>AI business assistant.</em>",
                 "Bring your real business problem. We'll work together to define an outcome and create a practical system you can keep improving.",
-                '<div class="meta-row"><span class="pill">60 minutes</span><span class="pill">One-to-one</span><span class="pill">$150</span></div><div class="btn-row"><a class="button button--primary" href="' + SESSION_MAIL +
-                '">Request a $150 session' + ARR + '</a><a class="text-link" href="' + BUILD_MAIL + '">Ask about a custom build' + ARR + '</a></div><p class="note">Tap to send a request. Anisia replies with open times and your payment link.</p>',
+                '<div class="meta-row"><span class="pill">Free call · 30 min</span><span class="pill">Paid 1:1 · 60 min · $150</span></div><div class="btn-row"><a class="button button--primary" href="/book/paid">Book the paid 1:1 call' + ARR + '</a><a class="text-link" href="/book">Start with a free call' + ARR + '</a><a class="text-link" href="/automation">Have it built for you' + ARR + '</a></div><p class="note">Pick your time online. For the paid call, Anisia emails your payment link to confirm.</p>',
                 cur="/resources/sessions")
     body += ('<section class="section solutions"><div class="container split"><div><p class="eyebrow">60-MINUTE PRIVATE WORKING SESSION</p><h2 class="heading">A real workflow, <em>not another vague tutorial.</em></h2>'
              '<p class="section-copy">Use your session to organize one repeated business task and learn the fundamentals of using an AI assistant responsibly. Examples include outlining client FAQs, brainstorming educational content, organizing service policies, or designing a follow-up process.</p>'
@@ -152,10 +151,10 @@ def build_sessions():
              '<div><ul class="ticks"><li><span>01</span>Identify the current problem and desired result</li><li><span>02</span>Map the workflow and information it needs</li><li><span>03</span>Build or outline a first assistant together</li><li><span>04</span>Leave with clear next actions</li></ul></div></div></section>')
     faqs = [("Is this a full custom app or website build?", "No. The base session focuses on a 60-minute working session and practical workflow. Complex build projects are scoped and quoted separately."),
             ("Do I have to be a nail technician?", "No. Nail techs, lash artists, hairstylists, makeup artists, estheticians and other independent beauty professionals can apply the methods to their own businesses."),
-            ("How do I book the time?", 'Send a request and Anisia replies with open times and your payment link. Questions first? Email <a href="mailto:' + MAIL + '">' + MAIL + '</a>.')]
+            ("How do I book the time?", 'Pick an open time on the booking page. For the paid call, Anisia emails your payment link to confirm. Not sure yet? <a href="/book">Book the free 30-minute call</a> first.')]
     body += ('<section class="faq section"><div class="container faq__grid"><div><p class="eyebrow">QUESTIONS ANSWERED</p><h2 class="heading">Know what <em>to expect.</em></h2></div><div class="faq-list">' +
              "".join('<details><summary>%s<span class="faq-plus" aria-hidden="true">+</span></summary><p>%s</p></details>' % (q, a) for q, a in faqs) + '</div></div></section>')
-    body += band("PRIVATE SUPPORT · $150", "Work on your AI workflow <em>together.</em>", "One-to-one guidance on one real task in your business.", "Request a session", SESSION_MAIL)
+    body += band("PAID 1:1 CALL · 60 MIN · $150", "Work on your AI workflow <em>together.</em>", "One-to-one guidance on one real task in your business.", "Book the paid call", "/book/paid")
     frag("resources/sessions.html", "AI Business Assistant Sessions | The Nail Bawse™", "A 60-minute private working session with Anisia Burroughs to build your first AI business assistant. $150.", body)
 
 
@@ -181,7 +180,7 @@ def build_lessons():
         body += '<section class="section"><div class="container"><article class="prose">' + art + '</article></div></section>'
         body += ('<section class="section intro"><div class="container"><p class="eyebrow">KEEP LEARNING</p><div class="keep">' +
                  "".join(lesson_card(j, *o) for j, o in enumerate(others)) + '</div></div></section>')
-        body += band("GET PERSONALIZED HELP", "Build it <em>with Anisia.</em>", "One-to-one AI business working sessions start at $150. Or join the free live class, Build Your AI Agent.", "See AI sessions", "/resources/sessions")
+        body += band("GET PERSONALIZED HELP", "Build it <em>with Anisia.</em>", "Book a free 30-minute call or a paid 60-minute 1:1 with Anisia. Or join the free live class, Build Your AI Agent.", "Book a call", "/book")
         frag("resources/learn/%s.html" % slug, title_text + " | The Nail Bawse™", blurb, body)
 
 
