@@ -21,6 +21,11 @@ check this file first.
    - /shop customers (Never Start Over) → the shop onboarding Zoom (on their private access page).
 5. Every class name is **Build Your AI Agent** (no branded phrase). The paid product is **Never Start Over** (never "...Again").
    Her "why" story (200+ clients, mom on hospice, lost her book) is OK to post publicly.
+6a. **Never publish the dollar amount of high-ticket offers** (done-for-you automation, custom systems, speaking): say
+   "custom quote" / "by inquiry". Low-ticket prices (club $37, Never Start Over $197, calls) are fine.
+6b. **Calls (Dec 6, 2026): exactly 1 FREE call (15-30 min max) and 1 PAID call (45-60 min max).** Booked on her own
+   site scheduler (no outside tools). The old $250 / 90-min strategy session (base44 app) is retired from the site.
+6c. She CANNOT rename the Skool URL (legacy-over-likes-2460); keep it, show /community on her site instead.
 6. Design: her brand (espresso, cream, blush pink #F4A6C4, Fraunces serif + handwritten accents). Study her reference
    links fully before designing; never copy other brands' text, images or exact designs.
 
