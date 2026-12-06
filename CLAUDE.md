@@ -47,6 +47,10 @@ check this file first.
   Restyled Nov 24 to MATCH the main site: /resources pages are body fragments wrapped in worker.js page() (same header/footer/CSS);
   /card is standalone with the NB mark + main-site tokens. Edit `pages/gen.py` (source = `pages/wix-src/`), run it, commit,
   `python3 build.py <commit>`, redeploy pages.js. Worker var CONTACT_EMAIL = hello@thenailbawse.com (fixes site Email links).
+- Main site pages added Dec 6: / ("From Talent to Systems" + 6-choice solution picker), /automation (done-for-you, custom quote),
+  /about, /speaking, /sitemap.xml: fragments made by `pages/gen_site.py`. Calls: /book (free 30 min) and /book/paid (paid 60 min, $150)
+  on her own scheduler; she adds open times on the manager page (Free call / Paid call checkboxes). Inquiries -> D1 `inquiries`,
+  emailed to hello@ by the email worker. Counts in D1 `site_events`. Notes: `operations/website-audit/README.md`.
 - Website: Cloudflare Worker `thenailbawse-official` → `operations/site-worker/README.md`
 - Emails: Worker `tnb-email-automation` + Brevo free plan. CONNECTED Nov 22 2026 (secret BREVO_API_KEY set). Sender hello@send.thenailbawse.com
   (domain send.thenailbawse.com authenticated), replies to hello@thenailbawse.com (forwards to her Gmail). Templates 1-3 say Google Meet; club = $37/month.
