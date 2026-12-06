@@ -67,11 +67,11 @@
     $("calDay").textContent = fmtParts(ev.startUtc, zone, { day: "numeric" });
     $("calWeekday").textContent = fmtParts(ev.startUtc, zone, { weekday: "long" });
     $("calTime").textContent = time(ev.startUtc, zone);
-    $("when").textContent = fmt(ev.startUtc, ev.tz, true) + " · " + (ev.durationMin || 45) + " min on Google Meet";
+    $("when").textContent = fmt(ev.startUtc, ev.tz, true) + " · " + (ev.durationMin || 45) + " min on YouTube Live";
     $("localwhen").textContent = mine && mine !== ev.tz ? "That's " + fmt(ev.startUtc, mine, true) + " where you are" : "";
     $("whenline").hidden = false;
     $("finalWhen").textContent = fmt(ev.startUtc, zone, true);
-    $("menuFoot").textContent = "45 min class + 15 min live Q&A · Google Meet";
+    $("menuFoot").textContent = "45 min class + 15 min live Q&A · YouTube Live";
     $("desc").textContent = ev.description || "";
     var zones = $("zones"); zones.textContent = "";
     [["America/Los_Angeles", "PT"], ["America/Denver", "MT"], ["America/Chicago", "CT"], ["America/New_York", "ET"]].forEach(function (z) {
@@ -82,13 +82,13 @@
       zones.appendChild(s);
     });
     $("final").hidden = false; $("clockbar").hidden = false;
-    setTicker(["Free live class", ev.title, fmtParts(ev.startUtc, ev.tz, { weekday: "short", month: "short", day: "numeric" }), time(ev.startUtc, ev.tz), "Live on Google Meet", "Bring a raw video"]);
+    setTicker(["Free live class", ev.title, fmtParts(ev.startUtc, ev.tz, { weekday: "short", month: "short", day: "numeric" }), time(ev.startUtc, ev.tz), "Live on YouTube", "Bring a raw video"]);
     document.title = ev.title + " | Free Live Class with The Nail Bawse";
     Array.prototype.forEach.call($("picker").children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.id === ev.id)); });
     tick(); if (!timer) timer = setInterval(tick, 1000);
   }
 
-  setTicker(["Free live class", "Build Your AI Agent", "For anyone in beauty", "Live on Google Meet", "Bring a raw video"]);
+  setTicker(["Free live class", "Build Your AI Agent", "For anyone in beauty", "Live on YouTube", "Bring a raw video"]);
 
   fetch("/api/events").then(function (r) { return r.json(); }).then(function (data) {
     events = (data && data.events) || [];
