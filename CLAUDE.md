@@ -12,7 +12,10 @@ check this file first.
 1. **The free class ("Build Your AI Agent") is weekly, but on a DIFFERENT day each week, chosen by Anisia.**
    Never set a repeating day/time. The site reads a list of dates (`SESS_LIST` in the thenailbawse-official Worker).
 2. **The free class is for anyone in beauty:** beauty pros, salon/suite owners, beauty creators, DIY beauty creators.
-3. **Free class = Google Meet. Zoom = PAID buyers only.** Never put a Zoom link on a public page, public email or this repo.
+3. **Free class = Google Meet. Zoom = PAID buyers only.** PLANNED: move the free class to YouTube Live
+   (https://www.youtube.com/@thenailbawse/live, Public + keep replay) starting with the NEXT class AFTER Sun Dec 6, 2026.
+   NEVER switch the link for a class that already has registrations (Dec 6 stays on Google Meet; she was very upset).
+   Never put a Zoom link on a public page, public email or this repo.
 4. **Paid onboarding = 45-min live Q&A on Zoom, kept separate:**
    - Beauty Bawse Club members → the club onboarding Zoom (pinned inside the Skool club).
    - /shop customers (Never Start Over) → the shop onboarding Zoom (on their private access page).
