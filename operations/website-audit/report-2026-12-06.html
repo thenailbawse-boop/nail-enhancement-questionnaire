@@ -1,0 +1,156 @@
+<title>Website Audit Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an audit report for one founder, read on an iPhone
+   IDEA a salon appointment book page: dated, tidy, ticked lines
+   PICTURE the health tally: every tested link drawn as a dot, coloured by result
+   COLOUR cream ground, espresso ink, blush pink #F4A6C4 fields, one deep rose for what needs action
+   TYPE Fraunces for headings + Inter for text
+   LAYOUT title + verdict, tally picture, then the approval list, then folded detail sections */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf6,#1f1512);--ink:light-dark(#39261f,#f6e9e2);--body:light-dark(#5b4339,#d9c5bc);--pink:light-dark(#f4a6c4,#b5657f);--blush:light-dark(#f8dde7,#3a2420);--line:light-dark(#e5d6cd,#4a3530);--rose:light-dark(#a2385f,#ff9fc0);--ok:light-dark(#2f6b4f,#8fd6b0);--card:light-dark(#ffffff,#2a1c18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+h1{font:600 clamp(32px,6vw,48px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 12px}
+h2{font:600 24px/1.2 Fraunces,Georgia,serif;margin:0}
+.lead{font-size:17px;color:var(--body);margin:0 0 6px;max-width:68ch}
+.meta{font-size:13px;color:var(--body)}
+.top{background:var(--blush)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:22px}
+.tile{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.tile b{display:block;font:600 34px/1 Fraunces,Georgia,serif}
+.tile span{font-size:13px;color:var(--body)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:18px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--ok)}
+.dots i.u{background:var(--pink)}.dots i.f{background:var(--rose)}
+.key{font-size:13px;color:var(--body);margin-top:8px}
+.key em{font-style:normal;font-weight:800}
+.ask{background:var(--ink);color:var(--bg)}
+.ask h2{color:var(--bg)}
+.ask ol{margin:14px 0 0;padding-left:22px}
+.ask li{margin-bottom:12px}
+.ask li b{color:var(--pink)}
+.ask .meta{color:light-dark(#efd9d2,#5b4339)}
+.reply{margin-top:16px;background:var(--pink);color:#39261f;padding:12px 14px;font-weight:600}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:600 24px Fraunces,Georgia,serif}
+details[open] summary::after{content:"−"}
+.sec{padding-bottom:18px}
+.sec p,.sec li{color:var(--body)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--body)}
+.s{font-weight:800;white-space:nowrap}.s.ok{color:var(--ok)}.s.no{color:var(--rose)}.s.u{color:light-dark(#8a5a00,#ffd27a)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--ink)}}
+</style>
+
+<section class="band top"><div class="wrap">
+  <p class="meta">The Nail Bawse · website audit · December 6, 2026 · read-only</p>
+  <h1>Your site works. It undersells you.</h1>
+  <p class="lead">Every page loads, nothing is broken on iPhone, and checkout charges the right price. The gaps: one expired Black Friday price on the homepage, no page for your $10,000+ done-for-you work, no speaking or founder page, and almost no search setup. Nothing on the live site was changed.</p>
+  <div class="tally">
+    <div class="tile"><b>24</b><span>pages tested on iPhone</span></div>
+    <div class="tile"><b>0</b><span>broken pages or links</span></div>
+    <div class="tile"><b>1</b><span>wrong price shown</span></div>
+    <div class="tile"><b>0</b><span>pages with search data (schema)</span></div>
+  </div>
+  <div class="dots" aria-label="36 pages and links: 35 working, 1 not verifiable" id="dots"></div>
+  <p class="key">Each dot is a link I tested. <em>Green</em> works · <em>Pink</em> could not be verified (Instagram blocks robots). Email and phone links were checked for the right address, not sent.</p>
+</div></section>
+
+<section class="band ask"><div class="wrap">
+  <h2>One approval request</h2>
+  <p class="meta">Preview of 1 and 2: claude.ai/artifact/NKrKGE7RErZ7rLzqmBwFea</p>
+  <ol>
+    <li><b>Fix the homepage now.</b> Remove the expired "$97 · Nov 27–30" price (it should say $197), and add the new hero "From Talent to Systems." with one button, Find my business solution, opening a 6-choice picker.</li>
+    <li><b>Add a done-for-you automation page</b> (thenailbawse.com/automation, from $10,000) with an inquiry form that saves to your database and emails you.</li>
+    <li><b>Add a founder page and a speaking page</b> (/about and /speaking) using only facts you have already given.</li>
+    <li><b>Search setup:</b> full sitemap, unique page titles, share image (your headshot), search data for Google and AI search, and send the duplicate /monthly page to /community.</li>
+    <li><b>Free Cloudflare visitor stats</b> (no cookies) plus counts for sign-ups, checkout clicks and inquiries.</li>
+    <li><b>Move the free class to YouTube Live</b> starting with the next class after today.</li>
+  </ol>
+  <p class="meta">Decisions only you can make:</p>
+  <ol type="A">
+    <li><b>Two private sessions are for sale:</b> $150 · 60 min AI working session (request by email) and $250 · 90 min strategy session (checkout works). Keep both?</li>
+    <li><b>Never Start Over:</b> your buyers' page includes a 45-minute Zoom onboarding, but the shop page doesn't mention it. Add it to the shop page?</li>
+  </ol>
+  <p class="reply">Reply in one line, for example: "approve 1–6 · A keep both · B yes"</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<details open><summary><h2>What the site says today</h2></summary><div class="sec">
+  <p><b>Communicates:</b> business education, community and AI systems for beauty professionals.</p>
+  <p><b>Serves:</b> beauty pros. It doesn't yet speak to established businesses, brands, agencies or event organizers.</p>
+  <p><b>Sells:</b> Beauty Bawse Club ($37/mo), Never Start Over ($197), $150 and $250 sessions, free class and free lessons.</p>
+  <p><b>Primary call to action:</b> none. The homepage opens with two equal buttons (Club and Never Start Over) plus two text links.</p>
+  <p><b>Biggest barriers:</b> no path for "build it for me" buyers, no nationwide wording, expired price, no visible proof yet (no reviews or results on the site).</p>
+</div></details>
+
+<details><summary><h2>Website health</h2></summary><div class="sec"><div class="scroll">
+<table class="stack"><thead><tr><th>What</th><th>Result</th><th>Note</th></tr></thead><tbody>
+<tr><td data-l="What">All 24 pages</td><td data-l="Result" class="s ok">Pass</td><td data-l="Note">200 OK, no sideways scroll, no script errors, every image has alt text</td></tr>
+<tr><td data-l="What">Buy button (/shop/buy)</td><td data-l="Result" class="s ok">Pass</td><td data-l="Note">Opens Whop checkout at $197. No charge made.</td></tr>
+<tr><td data-l="What">$250 strategy session</td><td data-l="Result" class="s ok">Pass</td><td data-l="Note">Booking page loads with Add to cart. Not purchased.</td></tr>
+<tr><td data-l="What">$150 AI session</td><td data-l="Result" class="s u">Partial</td><td data-l="Note">Email request only, no checkout</td></tr>
+<tr><td data-l="What">Free guide (You Are the Asset)</td><td data-l="Result" class="s u">Partial</td><td data-l="Note">Email request only; PDF not on the site</td></tr>
+<tr><td data-l="What">Class sign-up + emails</td><td data-l="Result" class="s ok">Pass</td><td data-l="Note">4 real sign-ups today; confirmation + day-before sent; 1-hour reminder at 3 PM</td></tr>
+<tr><td data-l="What">Homepage price</td><td data-l="Result" class="s no">Fail</td><td data-l="Note">Shows expired $97 Black Friday price</td></tr>
+<tr><td data-l="What">Skool link</td><td data-l="Result" class="s u">Works</td><td data-l="Note">Still uses the old "legacy-over-likes" address; renamed only inside Skool</td></tr>
+<tr><td data-l="What">Instagram</td><td data-l="Result" class="s u">Unverified</td><td data-l="Note">Instagram blocks automated checks</td></tr>
+<tr><td data-l="What">TikTok @anisiaaaaaaaaaa</td><td data-l="Result" class="s ok">Pass</td><td data-l="Note">Loads</td></tr>
+<tr><td data-l="What">HTTPS + www</td><td data-l="Result" class="s ok">Pass</td><td data-l="Note">http and www both redirect to https://thenailbawse.com</td></tr>
+<tr><td data-l="What">Missing pages</td><td data-l="Result" class="s u">Gap</td><td data-l="Note">/about, /services, /access-granted return the 404 page</td></tr>
+<tr><td data-l="What">Private pages</td><td data-l="Result" class="s ok">Pass</td><td data-l="Note">Buyer and booking pages are hidden from search (noindex)</td></tr>
+</tbody></table></div></div></details>
+
+<details><summary><h2>Search and AI search</h2></summary><div class="sec">
+  <p><b>Google indexing:</b> unverified. Search Console isn't connected, so I can't see what Google has indexed. Fix: one sign-in (see Blockers).</p>
+  <p><b>Crawlers:</b> Googlebot, Bingbot, ChatGPT search (OAI-SearchBot) and Perplexity all load the site. Cloudflare isn't blocking any of them.</p>
+  <p><b>robots.txt:</b> fine, allows everything and points to the sitemap.</p>
+  <p><b>Sitemap:</b> lists 7 pages. Missing 13: your lessons, free guide, sessions and card. Also lists /monthly, a copy of /community.</p>
+  <p><b>Titles and descriptions:</b> 2 pairs of duplicates (/community and /monthly). 5 pages lack a canonical link.</p>
+  <p><b>Share previews:</b> no page has a share image, so links on Instagram, iMessage and Facebook show no picture.</p>
+  <p><b>Structured data:</b> none on any page. Google and AI tools can't read who you are, what you sell or when classes happen.</p>
+  <p><b>Nationwide:</b> no page says you serve the whole U.S., virtually and in person.</p>
+  <div class="scroll"><table><thead><tr><th>Keyword group</th><th>Best page</th></tr></thead><tbody>
+  <tr><td>The Nail Bawse, Anisia Burroughs, Beauty Bawse</td><td>Home + new /about</td></tr>
+  <tr><td>Beauty business education, community</td><td>/community</td></tr>
+  <tr><td>AI for nail techs and beauty pros, ChatGPT for beauty</td><td>/shop + /webinar</td></tr>
+  <tr><td>Done-for-you AI automation, salon automation</td><td>New /automation</td></tr>
+  <tr><td>AI workshops, beauty industry speaker</td><td>New /speaking</td></tr>
+  <tr><td>Nail tech pricing, beauty marketing, systems</td><td>/resources/learn lessons</td></tr>
+  </tbody></table></div>
+  <p class="meta">Search volumes not measured yet. They come from Search Console once connected; I won't guess numbers.</p>
+</div></details>
+
+<details><summary><h2>Work log</h2></summary><div class="sec">
+  <p><b>Done this session:</b> full crawl and tests; Google Meet restored for today's class; preview built.</p>
+  <p><b>Waiting on your approval:</b> items 1 to 6 above.</p>
+  <p><b>Before and after:</b> homepage hero "Your expertise is the asset" with 2 buttons → "From Talent to Systems" with 1 button and a 6-choice picker (see preview).</p>
+</div></details>
+
+<details><summary><h2>Blockers that need you</h2></summary><div class="sec"><ol>
+  <li><b>Google Search Console:</b> sign in once at the AdvisorPPC link in chat so I can read indexing and search data.</li>
+  <li><b>YouTube:</b> turn on live streaming in YouTube Studio (phone check, up to 24 hours).</li>
+  <li><b>Skool address:</b> rename "legacy-over-likes" in your Skool settings if Skool allows it; I'll update every link after.</li>
+  <li><b>Proof:</b> real reviews, screenshots or results you're OK showing. I won't invent any.</li>
+</ol></div></details>
+
+<details><summary><h2>Performance baseline</h2></summary><div class="sec">
+  <p><b>Visitor stats:</b> none installed. No Google Analytics or Cloudflare stats, so there's no traffic baseline yet.</p>
+  <p><b>Conversions known today:</b> 9 class sign-ups since Nov 20 (4 real ones for today's class, plus 2 of your tests).</p>
+  <p><b>Limits:</b> search impressions, clicks and positions need Search Console; AI search referrals need visitor stats.</p>
+</div></details>
+</div></section>
+
+<script>
+{const d=document.getElementById('dots');const ok=35,u=1;let h='';for(let i=0;i<ok;i++)h+='<i></i>';for(let i=0;i<u;i++)h+='<i class="u"></i>';d.innerHTML=h;}
+</script>
