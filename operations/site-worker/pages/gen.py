@@ -94,7 +94,7 @@ def build_index():
              '<h2 class="heading">What do you need <em>help with?</em></h2></div><p>No generic advice. Start with a real problem in your beauty business, and follow the lesson, tool or offer that addresses it.</p></div>'
              '<div class="res-grid">' + lessons3 + '</div><p style="margin-top:30px"><a class="text-link" href="/resources/learn">Open all free lessons' + ARR + '</a></p></div></section>')
     body += ('<section class="feature-band section"><div class="container feature__grid"><div class="feature__copy"><p class="eyebrow">02 — LEARN LIVE, FREE</p>'
-             '<h2 class="heading">Free class: <em>Build Your AI Agent.</em></h2><p>A free live class on YouTube for anyone in beauty: beauty pros, salon and suite owners, beauty creators and DIY beauty creators. 45 minutes of teaching, then 15 minutes of live Q&amp;A.</p>'
+             '<h2 class="heading">Free class: <em>Build Your AI Agent.</em></h2><p>A free live class on Google Meet for anyone in beauty: beauty pros, salon and suite owners, beauty creators and DIY beauty creators. 45 minutes of teaching, then 15 minutes of live Q&amp;A.</p>'
              '<ul class="checkpoints"><li><span>–</span> Bring the DM you\'re tired of answering</li><li><span>–</span> Watch an AI agent get built live</li><li><span>–</span> Leave with your next step</li></ul>'
              '<div class="btn-row"><a class="button button--primary" href="/webinar">Save my free seat' + ARR + '</a><a class="text-link" href="' + IG + '" target="_blank" rel="noopener">Free tips on Instagram' + ARR + '</a></div></div>'
              '<div class="feature__quote" aria-label="A reminder from the founder"><blockquote>"You are the asset. The system is here to support you."</blockquote><div class="quote-sign">— Anisia Burroughs, The Nail Bawse</div>'
@@ -125,7 +125,7 @@ def build_free():
     body += ('<section class="section solutions"><div class="container split"><div><p class="eyebrow">QUICK LEARNING MENU</p><h2 class="heading">Choose <em>a question.</em></h2>'
              '<p class="section-copy">Each answer is a free lesson you can use today.</p></div><div><ul class="ticks">' + menu + '</ul></div></div></section>')
     body += ('<section class="section feature-band"><div class="container split"><div><p class="eyebrow">FREE SOCIAL LEARNING</p><h2 class="heading">Take a tip <em>with you.</em></h2></div><div>'
-             '<p class="section-copy">Join the free live class, Build Your AI Agent, on YouTube Live. Visit Instagram for bite-sized business education, or TikTok for demonstrations and LIVE conversations.</p>'
+             '<p class="section-copy">Join the free live class, Build Your AI Agent, on Google Meet. Visit Instagram for bite-sized business education, or TikTok for demonstrations and LIVE conversations.</p>'
              '<div class="btn-row"><a class="button button--primary" href="/webinar">Free class' + ARR + '</a><a class="text-link" href="' + IG + '" target="_blank" rel="noopener">Instagram' + ARR +
              '</a><a class="text-link" href="' + TT + '" target="_blank" rel="noopener">TikTok + LIVE' + ARR + '</a></div></div></div></section>')
     frag("resources/free.html", "Free Guide: You Are the Asset | The Nail Bawse™", "Get the free You Are the Asset guide from The Nail Bawse and find the business bottleneck slowing you down.", body)
