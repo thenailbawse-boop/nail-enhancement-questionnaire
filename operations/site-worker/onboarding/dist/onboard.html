@@ -27,9 +27,9 @@
 <body>
 <main class="wrapx">
   <div class="brand"><span class="mono">NB</span><span>The Nail Bawse<small id="roomLabel">Live onboarding</small></span></div>
-  <p class="script">customers only</p>
-  <h1 class="display">Schedule your <em>live onboarding.</em></h1>
-  <p class="lead">A <b>45-minute live Q&amp;A on Zoom</b> with Anisia. Pick a time that works for you, add your name and email, and you're booked.</p>
+  <p class="script" id="kicker">customers only</p>
+  <h1 class="display" id="h1">Schedule your <em>live onboarding.</em></h1>
+  <p class="lead" id="lead">A <b>45-minute live Q&amp;A on Zoom</b> with Anisia. Pick a time that works for you, add your name and email, and you're booked.</p>
 
   <section id="pick" class="stack">
     <p class="tzline" id="tzline"></p>
@@ -40,7 +40,7 @@
     <div class="form-head"><span class="label">Confirm your time</span><span class="free">45 min</span></div>
     <p class="chosen" id="chosen"></p>
     <label class="field"><span>First name</span><input id="name" autocomplete="given-name" required placeholder="Your first name"><span class="err" data-for="name"></span></label>
-    <label class="field"><span>Email (the one you paid with)</span><input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@email.com"><span class="err" data-for="email"></span></label>
+    <label class="field"><span id="emailLabel">Email (the one you paid with)</span><input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@email.com"><span class="err" data-for="email"></span></label>
     <span class="err" data-for="form" role="alert"></span>
     <button class="cta" type="submit" id="bookBtn"><span id="bookText">Book my onboarding</span></button>
   </form>
@@ -50,10 +50,10 @@
       <p class="label" style="color:var(--rose)">You're booked</p>
       <p class="big" id="doneWhen"></p>
       <p class="tzline" id="donePT"></p>
-      <a class="cta" id="zoomBtn" target="_blank" rel="noopener"><span>Open my Zoom room</span></a>
+      <a class="cta" id="zoomBtn" target="_blank" rel="noopener"><span id="zoomText">Open my Zoom room</span></a>
       <div class="btnrow"><a class="pill" id="gcal" target="_blank" rel="noopener">Add to Google Calendar</a><a class="pill" id="ics">Apple / Outlook</a></div>
     </div>
-    <p class="lead"><b>Save this page or screenshot it.</b> At your time, tap "Open my Zoom room". You'll wait in the waiting room until Anisia lets you in.</p>
+    <p class="lead" id="doneHint"><b>Save this page or screenshot it.</b> At your time, tap "Open my Zoom room". You'll wait in the waiting room until Anisia lets you in.</p>
   </section>
 
   <p class="fine">Need a different time? DM <a href="https://www.instagram.com/thenailbawse/" target="_blank" rel="noopener">@thenailbawse</a> with the email you paid with.</p>
@@ -69,7 +69,9 @@
   $("tzline").textContent = tz ? "Times are shown in your time zone (" + tz.replace(/_/g, " ") + ")." : "";
 
   fetch("/api/onboarding/slots?k=" + encodeURIComponent(K)).then(function (r) { return r.json(); }).then(function (d) {
-    if (d.label) $("roomLabel").textContent = d.label + " onboarding";
+    if (d.label) $("roomLabel").textContent = d.label + (d.room === "shop" || d.room === "club" ? " onboarding" : "");
+    if (d.room === "free") { $("kicker").textContent = "free · no card needed"; $("h1").innerHTML = "Book your <em>free call.</em>"; $("lead").innerHTML = "A <b>" + d.minutes + "-minute free call</b> on " + d.platform + " with Anisia. Tell me where your business is stuck and I'll point you to the right next step. Pick a time, add your name and email, and you're booked."; $("emailLabel").textContent = "Email"; document.title = "Book a Free Call | The Nail Bawse"; }
+    if (d.room === "paid") { $("kicker").textContent = "1:1 with Anisia"; $("h1").innerHTML = "Book your <em>paid 1:1 call.</em>"; $("lead").innerHTML = "A <b>" + d.minutes + "-minute working session</b> on " + d.platform + " with Anisia, on your real business. Pick a time, add your name and email. Anisia emails your payment link to confirm the time."; $("emailLabel").textContent = "Email"; document.title = "Book a Paid Call | The Nail Bawse"; }
     var days = $("days"); days.textContent = "";
     if (!d.slots || !d.slots.length) {
       var p = document.createElement("div"); p.className = "soon";
@@ -109,12 +111,13 @@
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (!res.ok) { document.querySelector('.err[data-for="form"]').textContent = res.j.error || "Something went wrong. Please try again."; return; }
-        var b = res.j, start = new Date(b.start), end = new Date(start.getTime() + 45 * 60000);
+        var b = res.j, start = new Date(b.start), end = new Date(start.getTime() + (b.minutes || 45) * 60000);
         $("doneWhen").textContent = whenText(b.start, tz);
         $("donePT").textContent = "That's " + whenText(b.start, "America/Los_Angeles") + " for Anisia.";
         $("zoomBtn").href = b.zoom;
+        if (!/zoom\.us/.test(b.zoom || "")) { $("zoomText").textContent = "Open my call link"; $("doneHint").innerHTML = "<b>Save this page or screenshot it.</b> At your time, tap \"Open my call link\" to join Anisia."; }
         var z = function (d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); };
-        $("gcal").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: "Live onboarding with Anisia (The Nail Bawse)", dates: z(start) + "/" + z(end), details: "Join on Zoom: " + b.zoom, location: b.zoom });
+        $("gcal").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: (b.label && b.label.indexOf("call") >= 0 ? b.label + " with Anisia (The Nail Bawse)" : "Live onboarding with Anisia (The Nail Bawse)"), dates: z(start) + "/" + z(end), details: "Join here: " + b.zoom, location: b.zoom });
         $("ics").href = "/api/onboarding/ics?k=" + encodeURIComponent(K) + "&id=" + b.id;
         $("pick").hidden = true; $("bookForm").hidden = true; $("done").hidden = false; window.scrollTo(0, 0);
       })

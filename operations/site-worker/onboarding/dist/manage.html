@@ -32,7 +32,7 @@
   <p class="lead">Add the times you're open. Buyers see them on their booking page and pick one. <b>Keep this page's link private.</b></p>
 
   <form id="add" novalidate>
-    <div class="form-head"><span class="label">Add an open time</span><span class="free">45 min</span></div>
+    <div class="form-head"><span class="label">Add an open time</span><span class="free">Onboarding 45 · calls 30/60</span></div>
     <div class="row2">
       <label class="field"><span>Date</span><input id="d" type="date" required></label>
       <label class="field"><span>Time (Pacific)</span><input id="t" type="time" required step="900"></label>
@@ -40,6 +40,8 @@
     <div class="rooms" role="group" aria-label="Who can book this time">
       <label><input type="checkbox" id="rShop" checked> Shop buyers</label>
       <label><input type="checkbox" id="rClub" checked> Club members</label>
+      <label><input type="checkbox" id="rFree"> Free call (30 min)</label>
+      <label><input type="checkbox" id="rPaid"> Paid call (60 min)</label>
     </div>
     <span class="err" id="addErr" role="alert"></span>
     <button class="cta" type="submit" id="addBtn"><span>Add this time</span></button>
@@ -65,7 +67,7 @@
       d.slots.forEach(function (s) {
         var row = document.createElement("div"); row.className = "slot" + (s.booked_email ? " taken" : "");
         var b = document.createElement("b"); b.textContent = pt(s.start_utc);
-        var tg = document.createElement("span"); tg.className = "tag " + s.room; tg.textContent = s.room === "club" ? "Club" : "Shop"; b.appendChild(tg);
+        var tg = document.createElement("span"); tg.className = "tag " + s.room; tg.textContent = { club: "Club", shop: "Shop", free: "Free call", paid: "Paid call" }[s.room] || s.room; b.appendChild(tg);
         var sm = document.createElement("small"); sm.textContent = s.booked_email ? "Booked by " + s.booked_name + " · " + s.booked_email : s.taken_elsewhere ? "Taken (booked by the other group at this time)" : "Open";
         row.appendChild(b); row.appendChild(sm);
         if (!s.booked_email && !s.taken_elsewhere) {
@@ -79,7 +81,7 @@
   }
   $("add").addEventListener("submit", function (e) {
     e.preventDefault(); $("addErr").textContent = ""; $("addOk").textContent = "";
-    var rooms = []; if ($("rShop").checked) rooms.push("shop"); if ($("rClub").checked) rooms.push("club");
+    var rooms = []; if ($("rShop").checked) rooms.push("shop"); if ($("rClub").checked) rooms.push("club"); if ($("rFree").checked) rooms.push("free"); if ($("rPaid").checked) rooms.push("paid");
     if (!$("d").value || !$("t").value) { $("addErr").textContent = "Pick a date and a time."; return; }
     if (!rooms.length) { $("addErr").textContent = "Pick who can book this time."; return; }
     $("addBtn").disabled = true;
