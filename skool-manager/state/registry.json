@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "created_at": "2026-11-19",
   "canonical_state_branch": "claude/skool-setup-3dza76",
-  "last_successful_run_utc": "2026-12-06T16:45:00Z",
+  "last_successful_run_utc": "2026-12-07T00:50:00Z",
   "last_successful_run_note": "Mon Nov 23 daily. Gmail read; no new Skool notifications.",
   "runs": [
     {
@@ -236,6 +236,16 @@
       ],
       "external_actions": "none",
       "result": "summary only"
+    },
+    {
+      "at": "2026-12-07T00:50:00Z",
+      "kind": "weekly (scheduled Sun 4:42 PM PT, Skool-only, summary-only)",
+      "sources_read": [
+        "gmail from:skool.com after 2026-12-05 (2 new)",
+        "last 7 digests"
+      ],
+      "external_actions": "none",
+      "result": "weekly-2026-12-06.md"
     }
   ],
   "sources": {
@@ -344,7 +354,9 @@
     "1a23d6896d8adc10",
     "1a23d318368ba850",
     "1a24343856944408",
-    "1a248879a0ba3469"
+    "1a248879a0ba3469",
+    "1a24db2dc32cba09",
+    "1a24c87cd95f8913"
   ],
   "draft_queue": [
     {
