@@ -18,3 +18,10 @@
 - shop.js: $250 strategy session block -> paid 1:1 call ($150 · 60 min, /book/paid); added onboarding line to "Get it today".
 - tnb-email-automation: notifyOwner() emails hello@thenailbawse.com for new inquiries + bookings (column onboarding_slots.notified).
 - Scheduled: YouTube Live switch for the free class after the Dec 6 class (send_later trig_01EGJ8jn8bFuP9kytMbSgrq6, 5:20 PM PT).
+
+## Paid in Feedback + paid replay (Dec 7, 2026)
+- Student page /review, dashboard /review-admin, API /api/review/*, reward pages /reward/<token> (shows only the claimed hub section, no Zoom).
+- Rewards (editable in D1 review_rewards): Talk to AI Like a Bawse, My Business Brain, Your First AI Employee.
+- Emails (tnb-email-automation, every minute): reward delivery; replay + review invites after her button press; one 48 h reminder; monthly report on the 1st.
+- Replay: free 72 h, then the public page shows "Get the replay" (Whop). Tested with a temporary class row (deleted).
+- Limits: videos in KV free tier (1 GB, 1,000 writes/day); R2 not enabled; no automatic replay-watch tracking.

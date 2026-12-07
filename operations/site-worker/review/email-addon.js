@@ -18,7 +18,7 @@ async function reviewAutomations(env) {
     const ppl = (await env.DB.prepare("SELECT DISTINCT lower(email) AS email, first_name FROM signups WHERE session_start_utc = ? AND email NOT LIKE '%thenailbawse%' AND email != 'beautybyanisia@gmail.com'").bind(k.start_utc).all()).results || [];
     for (const p of ppl) {
       const seen = await env.DB.prepare("SELECT 1 FROM review_invites WHERE class_id = ? AND email = ?").bind(k.id, p.email).first(); if (seen) continue;
-      await rvSend(env, p.email, p.first_name, "Your class replay + 2 quick minutes for me", "<p>Hi " + escH(p.first_name || "there") + ",</p><p>Thank you for joining <b>" + escH(k.label) + "</b>. Your complimentary replay is ready:</p>" + rvBtn(k.replay_url, "Watch the replay") +
+      await rvSend(env, p.email, p.first_name, "Your class replay + 2 quick minutes for me", "<p>Hi " + escH(p.first_name || "there") + ",</p><p>Thank you for joining <b>" + escH(k.label) + "</b>. Your free replay is ready:</p>" + rvBtn(k.replay_url, "Watch the replay") + (k.free_until ? "<p><b>Free for 72 hours</b>, until " + new Date(k.free_until).toLocaleString("en-US", { timeZone: "America/Los_Angeles", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " PT. Watch it before then.</p>" : "") +
         "<p>Then help me make the next class even better. It takes about 2 minutes:</p>" + rvBtn(D + "/review?c=" + k.id, "Clock In. Sound Off.") + "<p>After that, you can record a short honest video review to unlock one of my paid digital offers free. Totally optional.</p><p>Anisia</p>");
       await env.DB.prepare("INSERT INTO review_invites (class_id, email, name, sent_at) VALUES (?, ?, ?, ?)").bind(k.id, p.email, p.first_name || "", new Date().toISOString()).run();
     }

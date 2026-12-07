@@ -51,6 +51,13 @@ check this file first.
   /about, /speaking, /sitemap.xml: fragments made by `pages/gen_site.py`. Calls: /book (free 30 min) and /book/paid (paid 60 min, $150)
   on her own scheduler; she adds open times on the manager page (Free call / Paid call checkboxes). Inquiries -> D1 `inquiries`,
   emailed to hello@ by the email worker. Counts in D1 `site_events`. Notes: `operations/website-audit/README.md`.
+- Paid in Feedback (Dec 7): thenailbawse.com/review?c=<class id> (required 8 questions, optional 30-90 s video -> ONE free offer,
+  never conditioned on positive feedback). Dashboard /review-admin#<admin code> (code in D1 links, linked from the onboarding manager).
+  Code `operations/site-worker/review/` (review.js in site worker, email-addon.js in tnb-email-automation). D1 tables review_*.
+  Replay + review emails go out ONLY when she taps the dashboard button. Videos in KV REVIEW_VIDEOS (free tier).
+- Replay rule (Dec 7): class replay is FREE for 72 hours (review_classes.free_until), then PAID via a Whop link (replay_buy_url).
+  No buy link = replay stays free (never lock without a working button). Buyers get a private replay link (token in D1, never here).
+  replay.thenailbawse.com = class-replay Worker (gate code + D1 binding; player files from another chat untouched).
 - Website: Cloudflare Worker `thenailbawse-official` → `operations/site-worker/README.md`
 - Emails: Worker `tnb-email-automation` + Brevo free plan. CONNECTED Nov 22 2026 (secret BREVO_API_KEY set). Sender hello@send.thenailbawse.com
   (domain send.thenailbawse.com authenticated), replies to hello@thenailbawse.com (forwards to her Gmail). Templates 1-3 say Google Meet; club = $37/month.
