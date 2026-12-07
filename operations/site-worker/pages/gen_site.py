@@ -164,6 +164,8 @@ def build_sitemap():
 
 if __name__ == "__main__":
     build_home(); build_automation(); build_speaking(); build_about(); n = build_sitemap()
+    import shutil
+    for f in ["review.html", "review-admin.html"]: shutil.copy(os.path.join(HERE, "review-src", f), os.path.join(OUT, f))
     for f in ["index.html", "automation.html", "speaking.html", "about.html"]:
         t = open(os.path.join(OUT, f), encoding="utf-8").read()
         if re.search(r"\$\s?[0-9]{2},?[0-9]{3}|10,000|\$10k", t, re.I): raise SystemExit("high-ticket price printed in " + f)

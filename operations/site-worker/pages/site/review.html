@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Class Feedback | The Nail Bawse</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#39261F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@400;600;800&family=Caveat:wght@600&display=swap">
+<style>
+:root{--esp:#39261F;--pink:#F4A6C4;--blush:#fbe3ec;--cream:#fffaf6;--line:#e8d8d0;--body:#5b4339;--ok:#2f6b4f;--err:#a2385f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--esp);font:16px/1.55 Inter,Arial,sans-serif}
+.wrap{max-width:620px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 60px max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:10px;font:800 12px Inter;letter-spacing:.18em;margin-bottom:18px}
+.mono{width:38px;height:38px;display:grid;place-items:center;background:var(--esp);color:#fff;font:italic 500 16px Fraunces,Georgia,serif;letter-spacing:0}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.step{border:1.5px solid var(--esp);padding:10px 12px;font-size:13px;background:#fff}
+.step b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.step.on{background:var(--esp);color:#fff}.step.done{background:var(--blush)}
+h1{font:500 clamp(32px,8vw,44px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+h1 em{color:#ad627e}
+.script{font:600 24px Caveat,cursive;color:#ad627e;margin:0}
+.lead{color:var(--body);margin:0 0 20px}
+.q{background:#fff;border:1px solid var(--line);padding:16px;margin-bottom:12px}
+.q>label,.q>legend,.q>.lab{display:block;font-weight:800;margin-bottom:8px}
+.q .hint{font-size:13px;color:var(--body);font-weight:400}
+fieldset.q{margin:0 0 12px}
+input[type=text],input[type=email],select,textarea{width:100%;font:inherit;font-size:16px;padding:13px;border:1.5px solid #cdb9ae;background:#fffdfb;color:var(--esp)}
+textarea{min-height:92px;resize:vertical}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;padding:12px;border:1.5px solid var(--line);cursor:pointer;min-height:48px}
+.opt input{width:20px;height:20px;accent-color:var(--esp)}
+.stars{display:flex;gap:6px}
+.stars button{width:48px;height:48px;border:1.5px solid var(--esp);background:#fff;font-size:24px;cursor:pointer;color:var(--esp)}
+.stars button[aria-pressed=true]{background:var(--pink)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:10px}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--esp);flex:none}
+.err{color:var(--err);font-size:13px;font-weight:700;min-height:0}
+.btn{display:flex;width:100%;min-height:56px;align-items:center;justify-content:center;gap:10px;border:0;background:var(--esp);color:#fff;font:800 13px Inter;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:14px;margin-top:10px}
+.btn.ghost{background:#fff;color:var(--esp);border:1.5px solid var(--esp)}
+.btn.pink{background:var(--pink);color:var(--esp)}
+.btn:disabled{opacity:.55}
+.card{background:#fff;border:2px solid var(--esp);padding:20px;box-shadow:8px 8px 0 var(--pink);margin:10px 0 18px}
+.points{margin:8px 0 0;padding-left:20px;color:var(--body)}
+.stage{background:#2b1c17;color:#fff;position:relative;aspect-ratio:3/4;max-height:62vh;width:100%;display:grid;place-items:center;overflow:hidden}
+.stage video{width:100%;height:100%;object-fit:cover;background:#2b1c17}
+.timer{position:absolute;top:10px;left:10px;background:rgba(57,38,31,.8);padding:6px 10px;font:800 15px Inter;color:#fff}
+.timer.rec::before{content:"● ";color:var(--pink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bar{height:10px;background:var(--line);margin-top:10px}.bar i{display:block;height:100%;width:0;background:var(--esp);transition:width .2s}
+.rewards{display:grid;gap:10px}
+.reward{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1.5px solid var(--esp);background:#fff;cursor:pointer}
+.reward input{width:22px;height:22px;accent-color:var(--esp);flex:none;margin-top:2px}
+.reward b{display:block;font:500 20px Fraunces,Georgia,serif}
+.reward span{font-size:14px;color:var(--body)}
+.disclose{background:var(--blush);padding:12px;font-size:14px;margin-top:10px}
+.fine{font-size:12px;color:var(--body);margin-top:12px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><span class="mono">NB</span>THE NAIL BAWSE</div>
+  <div class="steps" aria-label="Progress">
+    <div class="step on" id="s1"><b>Stage 1</b>Your Feedback · Required</div>
+    <div class="step" id="s2"><b>Stage 2</b>Your Reward · Optional</div>
+  </div>
+
+  <!-- STAGE 1 -->
+  <section id="p1">
+    <p class="script">about 2 minutes</p>
+    <h1>Clock In. <em>Sound Off.</em></h1>
+    <p class="lead">Your experience matters. Help me become a better educator and build classes that actually serve you.</p>
+    <form id="qf" novalidate>
+      <div class="q"><label for="cls">1. Which class did you complete?</label><select id="cls" required><option value="">Loading classes…</option></select></div>
+      <fieldset class="q"><legend>2. How did you participate?</legend><div class="opts">
+        <label class="opt"><input type="radio" name="part" value="live"> Live class</label>
+        <label class="opt"><input type="radio" name="part" value="replay"> Class replay</label></div></fieldset>
+      <div class="q"><span class="lab" id="l-ov">3. How would you rate your overall experience?</span><div class="stars" data-name="ov" role="group" aria-labelledby="l-ov"></div></div>
+      <div class="q"><span class="lab" id="l-in">4. How would you rate my effectiveness as an instructor?</span><div class="stars" data-name="in" role="group" aria-labelledby="l-in"></div></div>
+      <fieldset class="q"><legend>5. How confident are you applying what you learned?</legend><div class="opts">
+        <label class="opt"><input type="radio" name="conf" value="Very confident"> Very confident</label>
+        <label class="opt"><input type="radio" name="conf" value="Somewhat confident"> Somewhat confident</label>
+        <label class="opt"><input type="radio" name="conf" value="I need more practice"> I need more practice</label>
+        <label class="opt"><input type="radio" name="conf" value="I still need guidance"> I still need guidance</label></div></fieldset>
+      <div class="q"><label for="take">6. What was your biggest takeaway?</label><textarea id="take" maxlength="1500" required></textarea></div>
+      <div class="q"><label for="better">7. What could I have explained or demonstrated better?</label><textarea id="better" maxlength="1500" required></textarea></div>
+      <div class="q"><label for="next">8. What would you like me to teach next?</label><textarea id="next" maxlength="1500" required></textarea></div>
+      <div class="q"><label for="name">Your name</label><input type="text" id="name" autocomplete="name" required>
+        <label for="email" style="margin-top:12px;display:block;font-weight:800">Your email</label><input type="email" id="email" autocomplete="email" inputmode="email" required>
+        <p class="fine">Use the email you signed up with. Your answers stay private.</p></div>
+      <div class="q"><label for="testi">Optional: a short testimonial <span class="hint">(only if you'd like to share one)</span></label><textarea id="testi" maxlength="1200"></textarea>
+        <label class="check"><input type="checkbox" id="tPublic"> You may share this testimonial publicly.</label>
+        <label class="check"><input type="checkbox" id="tName"> You may show my name with it.</label></div>
+      <p class="err" id="e1" role="alert"></p>
+      <button class="btn" type="submit" id="b1">Submit my feedback →</button>
+    </form>
+  </section>
+
+  <!-- STAGE 2 OFFER -->
+  <section id="p2" hidden>
+    <p class="script">feedback received ✓</p>
+    <h1>Your feedback <em>pays off.</em></h1>
+    <p class="lead">Thank you for sharing your experience! Want to unlock one of my paid digital offers completely FREE?</p>
+    <div class="card"><p style="margin:0">Record a short video sharing your honest class experience. No editing, no preparation and no perfect answers necessary.</p>
+      <p class="fine">30 to 90 seconds. Honest is the only requirement: your free offer doesn't depend on what you say or whether you let me share it.</p></div>
+    <button class="btn" type="button" id="yes">Record &amp; Claim My Free Offer</button>
+    <button class="btn ghost" type="button" id="no">No Thanks, I'm All Set</button>
+  </section>
+
+  <!-- VIDEO -->
+  <section id="p3" hidden>
+    <h1>Your honest <em>review.</em></h1>
+    <p class="lead">Talk to the camera like you're telling a friend. Some ideas, if you want them:</p>
+    <ul class="points"><li>What was your experience like?</li><li>What did you learn?</li><li>What was your biggest takeaway?</li><li>What can you do now that you couldn't do before?</li><li>What could have made your experience better?</li><li>Would you recommend this class? Why or why not?</li></ul>
+    <div class="q" style="margin-top:16px"><span class="lab">Your choices</span>
+      <label class="check"><input type="checkbox" id="cStore"> <span><b>Required:</b> you may store and process my video to review it and deliver my free offer.</span></label>
+      <label class="check"><input type="checkbox" id="cPublic"> You may use my video as a public testimonial.</label>
+      <label class="check"><input type="checkbox" id="cName"> You may show my name with it.</label>
+      <label class="check"><input type="checkbox" id="cWeb"> You may use it on your website.</label>
+      <label class="check"><input type="checkbox" id="cSocial"> You may use it on social media.</label>
+      <div class="disclose" id="discBox" hidden><b>If your video may be shared publicly,</b> please say this somewhere in it:<br>"I received a complimentary digital product in exchange for sharing my honest class experience."
+        <label class="check"><input type="checkbox" id="cDisc"> I included that sentence.</label></div>
+    </div>
+    <div class="stage"><video id="vid" playsinline muted></video><span class="timer" id="timer" hidden>0:00</span></div>
+    <p class="err" id="e3" role="alert"></p>
+    <div id="recCtl">
+      <button class="btn" type="button" id="startCam">Turn on camera</button>
+      <button class="btn pink" type="button" id="rec" hidden>Start recording</button>
+      <button class="btn" type="button" id="stop" hidden>Stop</button>
+      <label class="btn ghost" for="file" id="upLabel">Or upload a video</label><input type="file" id="file" accept="video/*" hidden>
+    </div>
+    <div id="revCtl" hidden>
+      <div class="row"><button class="btn ghost" type="button" id="retake">Retake</button><button class="btn" type="button" id="send">Submit video</button></div>
+    </div>
+    <div id="upl" hidden><p class="fine" id="uplTxt">Uploading…</p><div class="bar"><i id="uplBar"></i></div><button class="btn ghost" type="button" id="retry" hidden>Try again</button></div>
+    <button class="btn ghost" type="button" id="skip">Skip, I'm all set</button>
+  </section>
+
+  <!-- REWARD -->
+  <section id="p4" hidden>
+    <p class="script">video received ✓</p>
+    <h1>Pick your <em>free offer.</em></h1>
+    <p class="lead">Choose one. It arrives by email within a few minutes.</p>
+    <div class="rewards" id="rw"></div>
+    <p class="err" id="e4" role="alert"></p>
+    <button class="btn" type="button" id="claim">Claim my free offer</button>
+  </section>
+
+  <!-- DONE -->
+  <section id="p5" hidden>
+    <p class="script" id="doneScript">all set ✓</p>
+    <h1 id="doneH">Thank <em>you.</em></h1>
+    <p class="lead" id="doneP">Your feedback is saved. It helps me build classes that actually serve you. Your class, replay and community access stay exactly the same.</p>
+    <a class="btn ghost" href="/">Back to The Nail Bawse</a>
+  </section>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const show = n => { ["p1","p2","p3","p4","p5"].forEach(p => $(p).hidden = p !== n); window.scrollTo(0, 0); };
+const stage = n => { $("s1").className = "step " + (n === 1 ? "on" : "done"); $("s2").className = "step" + (n === 2 ? " on" : n === 3 ? " done" : ""); };
+const api = (p, body, method) => fetch(p, { method: method || (body ? "POST" : "GET"), headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined })
+  .then(r => r.json().then(j => { if (!r.ok) throw new Error(j.error || "Something went wrong."); return j; }));
+let S = { id: null, t: null, v: null, blob: null, dur: 0, mime: "" };
+const rating = {};
+document.querySelectorAll(".stars").forEach(g => { for (let i = 1; i <= 5; i++) { const b = document.createElement("button"); b.type = "button"; b.textContent = "★"; b.setAttribute("aria-label", i + " star" + (i > 1 ? "s" : "")); b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", () => { rating[g.dataset.name] = i; g.querySelectorAll("button").forEach((x, k) => x.setAttribute("aria-pressed", String(k < i))); }); g.appendChild(b); } });
+const want = new URLSearchParams(location.search).get("c");
+api("/api/review/classes").then(d => { const s = $("cls"); s.textContent = ""; const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Choose your class"; s.appendChild(o0);
+  d.classes.forEach(c => { const o = document.createElement("option"); o.value = c.id; o.textContent = c.label; if (c.id === want) o.selected = true; s.appendChild(o); }); })
+  .catch(() => { $("cls").innerHTML = '<option value="">Could not load classes. Refresh to try again.</option>'; });
+const radio = n => (document.querySelector('input[name="' + n + '"]:checked') || {}).value || "";
+$("qf").addEventListener("submit", e => { e.preventDefault(); $("e1").textContent = "";
+  const d = { class_id: $("cls").value, participation: radio("part"), rating_overall: rating.ov || 0, rating_instructor: rating.in || 0, confidence: radio("conf"), takeaway: $("take").value.trim(), improve: $("better").value.trim(),
+    next_topic: $("next").value.trim(), name: $("name").value.trim(), email: $("email").value.trim(), testimonial: $("testi").value.trim(), testimonial_public: $("tPublic").checked, testimonial_name: $("tName").checked, company: "" };
+  const miss = []; if (!d.class_id) miss.push("class"); if (!d.participation) miss.push("how you joined"); if (!d.rating_overall) miss.push("overall rating"); if (!d.rating_instructor) miss.push("instructor rating");
+  if (!d.confidence) miss.push("confidence"); if (!d.takeaway) miss.push("takeaway"); if (!d.improve) miss.push("what I could do better"); if (!d.next_topic) miss.push("what to teach next"); if (!d.name) miss.push("name");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) miss.push("a valid email");
+  if (miss.length) { $("e1").textContent = "Please add: " + miss.join(", ") + "."; return; }
+  $("b1").disabled = true; $("b1").textContent = "Saving…";
+  api("/api/review/submit", d).then(r => { S.id = r.id; S.t = r.token; stage(2); if (r.already_claimed) { done("Thank you!", "Your feedback is saved. You already claimed a free offer for this class, so there's nothing else to do."); return; } show("p2"); })
+    .catch(err => { $("e1").textContent = err.message; }).finally(() => { $("b1").disabled = false; $("b1").textContent = "Submit my feedback →"; }); });
+function done(h, p) { stage(3); $("doneH").innerHTML = h.replace(/(\S+)$/, "<em>$1</em>"); $("doneP").textContent = p; show("p5"); }
+$("no").addEventListener("click", () => { api("/api/review/decline", { id: S.id, t: S.t }).catch(() => {}); done("Thank you.", "Your feedback is saved. It helps me build classes that actually serve you. Your class, replay and community access stay exactly the same."); });
+$("skip").addEventListener("click", () => { stopCam(); $("no").click(); });
+$("yes").addEventListener("click", () => { api("/api/review/accept", { id: S.id, t: S.t }).catch(() => {}); show("p3"); });
+$("cPublic").addEventListener("change", () => { $("discBox").hidden = !$("cPublic").checked; });
+// recording
+let stream = null, rec = null, chunks = [], t0 = 0, tick = null;
+const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+function stopCam() { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; }
+function pickMime() { const c = ["video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"]; for (const m of c) if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m; return ""; }
+$("startCam").addEventListener("click", () => { $("e3").textContent = "";
+  if (!navigator.mediaDevices || !window.MediaRecorder) { $("e3").textContent = "This browser can't record here. Use \"Or upload a video\" instead."; return; }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 960 } }, audio: true }).then(s => { stream = s; const v = $("vid"); v.srcObject = s; v.muted = true; v.controls = false; v.play();
+    $("startCam").hidden = true; $("rec").hidden = false; }).catch(() => { $("e3").textContent = "Camera or microphone was blocked. Allow access in your browser settings, or upload a video instead."; }); });
+$("rec").addEventListener("click", () => { chunks = []; S.mime = pickMime(); try { rec = new MediaRecorder(stream, S.mime ? { mimeType: S.mime, videoBitsPerSecond: 900000 } : {}); } catch (e) { rec = new MediaRecorder(stream); }
+  S.mime = rec.mimeType || S.mime || "video/webm";
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  rec.onstop = () => { clearInterval(tick); $("timer").className = "timer"; S.dur = (Date.now() - t0) / 1000; S.blob = new Blob(chunks, { type: S.mime }); stopCam(); review(); };
+  rec.start(1000); t0 = Date.now(); $("timer").hidden = false; $("timer").className = "timer rec"; $("rec").hidden = true; $("stop").hidden = false; $("upLabel").hidden = true;
+  tick = setInterval(() => { const s = (Date.now() - t0) / 1000; $("timer").textContent = fmt(s) + " / 1:30"; $("stop").textContent = s < 30 ? "Keep going (" + Math.ceil(30 - s) + "s)" : "Stop"; if (s >= 90) rec.stop(); }, 250); });
+$("stop").addEventListener("click", () => { if ((Date.now() - t0) / 1000 < 30) { $("e3").textContent = "Please talk for at least 30 seconds."; return; } $("e3").textContent = ""; rec.stop(); });
+function review() { const v = $("vid"); v.srcObject = null; v.src = URL.createObjectURL(S.blob); v.muted = false; v.controls = true; $("stop").hidden = true; $("recCtl").hidden = true; $("revCtl").hidden = false; $("timer").textContent = fmt(S.dur); }
+$("retake").addEventListener("click", () => { S.blob = null; $("revCtl").hidden = true; $("recCtl").hidden = false; $("startCam").hidden = false; $("rec").hidden = true; $("upLabel").hidden = false; $("timer").hidden = true; $("vid").removeAttribute("src"); $("vid").load(); });
+$("file").addEventListener("change", e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; $("e3").textContent = "";
+  if (f.size > 60 * 1024 * 1024) { $("e3").textContent = "That video is too large (60 MB max). Try a shorter one, or record here."; return; }
+  const v = document.createElement("video"); v.preload = "metadata"; v.onloadedmetadata = () => { const d = v.duration; URL.revokeObjectURL(v.src);
+    if (!isFinite(d) || d < 25 || d > 95) { $("e3").textContent = "Please use a video between 30 and 90 seconds."; return; }
+    stopCam(); S.blob = f; S.mime = f.type || "video/mp4"; S.dur = d; review(); }; v.onerror = () => { $("e3").textContent = "That file didn't open. Try another video."; }; v.src = URL.createObjectURL(f); });
+// upload in 4 MB pieces with retry
+const PART = 4 * 1024 * 1024;
+async function putPart(i) { const b = S.blob.slice(i * PART, (i + 1) * PART); for (let a = 0; a < 3; a++) { try { const r = await fetch("/api/review/video/part?v=" + S.v + "&i=" + i + "&t=" + encodeURIComponent(S.t), { method: "PUT", body: b }); if (r.ok) return; } catch (e) {} await new Promise(r => setTimeout(r, 1200 * (a + 1))); } throw new Error("part"); }
+async function upload() { $("e3").textContent = ""; $("upl").hidden = false; $("retry").hidden = true; $("revCtl").hidden = true; $("skip").hidden = true;
+  const n = Math.ceil(S.blob.size / PART);
+  try {
+    if (!S.v) { const r = await api("/api/review/video/start", { id: S.id, t: S.t, size: S.blob.size, mime: S.mime, duration: Math.round(S.dur), parts: n, consent_storage: $("cStore").checked, consent_public: $("cPublic").checked, consent_name: $("cName").checked, consent_web: $("cWeb").checked, consent_social: $("cSocial").checked, disclosure: $("cDisc").checked }); S.v = r.v; S.done = {}; }
+    for (let i = 0; i < n; i++) { if (S.done[i]) continue; await putPart(i); S.done[i] = 1; $("uplBar").style.width = Math.round((Object.keys(S.done).length / n) * 100) + "%"; $("uplTxt").textContent = "Uploading… " + Math.round((Object.keys(S.done).length / n) * 100) + "%"; }
+    const f = await api("/api/review/video/finish", { v: S.v, t: S.t });
+    stage(2); $("upl").hidden = true; rewards(f.rewards);
+  } catch (e) { $("uplTxt").textContent = "The upload stopped. Check your connection, then try again."; $("retry").hidden = false; $("skip").hidden = false; }
+}
+$("retry").addEventListener("click", upload);
+$("send").addEventListener("click", () => { if (!$("cStore").checked) { $("e3").textContent = "Please tick the required box so I can store and review your video."; return; } upload(); });
+function rewards(list) { const w = $("rw"); w.textContent = ""; list.forEach((r, i) => { const l = document.createElement("label"); l.className = "reward"; const inp = document.createElement("input"); inp.type = "radio"; inp.name = "rw"; inp.value = r.id; if (!i) inp.checked = true;
+  const d = document.createElement("div"); const b = document.createElement("b"); b.textContent = r.title; const s = document.createElement("span"); s.textContent = r.description || ""; d.appendChild(b); d.appendChild(s); l.appendChild(inp); l.appendChild(d); w.appendChild(l); });
+  if (!list.length) { w.textContent = "Rewards are being updated. Anisia will email you your free offer."; $("claim").hidden = true; } show("p4"); }
+$("claim").addEventListener("click", () => { const r = radio("rw"); if (!r) return; $("claim").disabled = true; $("e4").textContent = "";
+  api("/api/review/claim", { v: S.v, t: S.t, reward: r }).then(x => { done("You're all set!", "Thank you for your video. Your free " + x.title + " is on its way to your email. Check Spam or Promotions if you don't see it in a few minutes."); })
+    .catch(err => { $("e4").textContent = err.message; }).finally(() => { $("claim").disabled = false; }); });
+}
+</script>
+</body>
+</html>

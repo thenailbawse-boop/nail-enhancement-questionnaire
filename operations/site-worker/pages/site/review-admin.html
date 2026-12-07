@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Student Feedback | The Nail Bawse</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#39261F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{--esp:#39261F;--pink:#F4A6C4;--blush:#fbe3ec;--cream:#fffaf6;--line:#e8d8d0;--body:#5b4339;--ok:#2f6b4f;--err:#a2385f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--esp);font:15px/1.5 Inter,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px)) 60px max(16px,env(safe-area-inset-right,0px))}
+h1{font:500 32px/1.1 Fraunces,Georgia,serif;margin:6px 0 4px}h1 em{color:#ad627e}
+h2{font:500 22px Fraunces,Georgia,serif;margin:22px 0 10px}
+.sub{color:var(--body);margin:0 0 14px;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.tabs button{border:1.5px solid var(--esp);background:#fff;padding:10px 14px;font:800 12px Inter;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:var(--esp)}
+.tabs button[aria-selected=true]{background:var(--esp);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px}
+.kpi{background:#fff;border:1px solid var(--line);padding:12px 14px}.kpi b{display:block;font:500 30px/1.1 Fraunces,Georgia,serif}.kpi span{font-size:12px;color:var(--body)}
+.list{display:grid;gap:10px}
+.item{background:#fff;border:1px solid var(--line);padding:14px}
+.item h3{margin:0 0 6px;font-size:15px}.meta{font-size:12px;color:var(--body)}
+.item p{margin:6px 0 0}.item p b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--body)}
+.tag{display:inline-block;font:800 10px Inter;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;background:var(--blush);margin:2px 4px 2px 0}
+.tag.ok{background:#dcefe4;color:var(--ok)}.tag.no{background:#f6dbe4;color:var(--err)}
+.btn{border:1.5px solid var(--esp);background:var(--esp);color:#fff;padding:9px 12px;font:800 11px Inter;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;margin:6px 6px 0 0;min-height:40px}
+.btn.ghost{background:#fff;color:var(--esp)}
+video{width:100%;max-height:420px;background:#2b1c17;margin-top:8px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:1.5px solid #cdb9ae;background:#fffdfb}
+.bars{display:grid;gap:6px}.brow{display:grid;grid-template-columns:minmax(0,11em) 1fr 2.5em;gap:8px;align-items:center;font-size:13px}.brow i{display:block;height:12px;background:var(--pink)}
+.empty{background:#fff;border:1px dashed var(--line);padding:18px;color:var(--body)}
+.err{color:var(--err);font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta">The Nail Bawse · private · <a href="#" id="mgr">Onboarding &amp; call times</a></p>
+  <h1>Student <em>feedback.</em></h1>
+  <p class="sub">Real submissions only. Nothing here is published automatically.</p>
+  <p class="err" id="err"></p>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="fb" aria-selected="true">Feedback</button><button role="tab" data-t="vid" aria-selected="false">Videos</button>
+    <button role="tab" data-t="rw" aria-selected="false">Rewards</button><button role="tab" data-t="cl" aria-selected="false">Classes</button><button role="tab" data-t="ins" aria-selected="false">Insights</button>
+  </div>
+  <section data-p="fb"><div class="kpis" id="kpis"></div><h2>Responses</h2><div class="list" id="fbList"></div></section>
+  <section data-p="vid" hidden><div class="list" id="vidList"></div></section>
+  <section data-p="rw" hidden><h2>Reward catalog</h2><p class="sub">Students pick ONE enabled offer after a valid video. Turn offers on or off here.</p><div class="list" id="rwList"></div>
+    <div class="item"><h3>Add an offer</h3><input type="text" id="rwTitle" placeholder="Offer name"><textarea id="rwDesc" placeholder="One-line description" style="margin-top:8px"></textarea>
+      <input type="text" id="rwView" placeholder="Section on the member page: brain, employee or prompts" style="margin-top:8px"><button class="btn" id="rwAdd">Add (starts off)</button></div>
+    <h2>Claims</h2><div class="list" id="clmList"></div></section>
+  <section data-p="cl" hidden><div class="list" id="clList"></div></section>
+  <section data-p="ins" hidden><div id="insBody"></div><button class="btn" id="aiBtn">Write improvement ideas from real feedback</button><div class="item" id="aiOut" hidden></div></section>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const K = decodeURIComponent(location.hash.slice(1));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const api = (p, body) => fetch(p + (p.includes("?") ? "&" : "?") + "k=" + encodeURIComponent(K), { method: body ? "POST" : "GET", headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined, cache: "no-store" })
+  .then(r => r.json().then(j => { if (!r.ok) throw new Error(j.error || "Something went wrong."); return j; }));
+$("mgr").href = "/onboarding/" + encodeURIComponent(K);
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", String(x === b))); document.querySelectorAll("[data-p]").forEach(s => s.hidden = s.dataset.p !== b.dataset.t); }));
+const pt = iso => iso ? new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date(iso)) : "";
+const star = n => n ? "★".repeat(n) + "☆".repeat(5 - n) : "—";
+function load() {
+  api("/api/review/admin/all").then(d => {
+    const s = d.stats;
+    $("kpis").innerHTML = [["Questionnaires", s.reviews], ["Completion rate", s.completion], ["Avg experience", s.avg_overall ? s.avg_overall + " / 5" : "—"], ["Avg instructor", s.avg_instructor ? s.avg_instructor + " / 5" : "—"], ["Video reviews", s.videos], ["Video participation", s.video_rate], ["Rewards claimed", s.claims]]
+      .map(k => '<div class="kpi"><b>' + esc(k[1]) + '</b><span>' + esc(k[0]) + '</span></div>').join("");
+    $("fbList").innerHTML = d.reviews.length ? d.reviews.map(r => '<div class="item"><h3>' + esc(r.name) + ' <span class="meta">' + esc(r.email) + ' · ' + esc(r.class_label) + ' · ' + esc(r.participation) + ' · ' + pt(r.created_at) + '</span></h3>' +
+      '<div class="meta">Experience ' + star(r.rating_overall) + ' · Instructor ' + star(r.rating_instructor) + ' · ' + esc(r.confidence) + ' · Video: ' + esc(r.video_choice) + '</div>' +
+      '<p><b>Takeaway</b><br>' + esc(r.takeaway) + '</p><p><b>Could be better</b><br>' + esc(r.improve) + '</p><p><b>Teach next</b><br>' + esc(r.next_topic) + '</p>' +
+      (r.testimonial ? '<p><b>Testimonial</b> <span class="tag ' + (r.testimonial_public ? "ok" : "no") + '">' + (r.testimonial_public ? "public OK" : "private") + '</span><span class="tag">' + (r.testimonial_name ? "name OK" : "no name") + '</span><br>' + esc(r.testimonial) + '</p>' : "") + '</div>').join("") : '<div class="empty">No questionnaires yet.</div>';
+    $("vidList").innerHTML = d.videos.length ? d.videos.map(v => '<div class="item"><h3>' + esc(v.name) + ' <span class="meta">' + esc(v.class_label) + ' · ' + Math.round(v.duration) + 's · ' + Math.round(v.size / 1048576 * 10) / 10 + ' MB · ' + pt(v.created_at) + '</span></h3>' +
+      ['consent_public:Public testimonial', 'consent_name:Name', 'consent_web:Website', 'consent_social:Social', 'disclosure:Says incentive disclosure'].map(x => { const [k, l] = x.split(":"); return '<span class="tag ' + (v[k] ? "ok" : "no") + '">' + l + (v[k] ? " ✓" : " ✗") + '</span>'; }).join("") +
+      '<span class="tag">' + esc(v.status) + '</span><video controls preload="none" src="/api/review/admin/video?v=' + v.id + '&k=' + encodeURIComponent(K) + '"></video>' +
+      '<a class="btn ghost" href="/api/review/admin/video?v=' + v.id + '&dl=1&k=' + encodeURIComponent(K) + '">Download</a>' +
+      '<button class="btn" data-vs="approved" data-v="' + v.id + '">Approve as testimonial</button><button class="btn ghost" data-vs="private" data-v="' + v.id + '">Keep private</button></div>').join("") : '<div class="empty">No video reviews yet.</div>';
+    $("rwList").innerHTML = d.rewards.map(r => '<div class="item"><h3>' + esc(r.title) + ' <span class="tag ' + (r.enabled ? "ok" : "no") + '">' + (r.enabled ? "on" : "off") + '</span></h3><div class="meta">' + esc(r.description) + ' · section: ' + esc(r.hub_view) + '</div>' +
+      '<button class="btn ' + (r.enabled ? "ghost" : "") + '" data-rw="' + esc(r.id) + '" data-on="' + (r.enabled ? 0 : 1) + '">' + (r.enabled ? "Turn off" : "Turn on") + '</button></div>').join("");
+    $("clmList").innerHTML = d.claims.length ? d.claims.map(c => '<div class="item"><h3>' + esc(c.name) + ' → ' + esc(c.title) + '</h3><div class="meta">' + esc(c.email) + ' · ' + pt(c.created_at) + ' · <span class="tag ' + (c.delivery_status === "sent" ? "ok" : c.delivery_status === "failed" ? "no" : "") + '">' + esc(c.delivery_status) + '</span> ' + esc(c.delivery_error || "") + '</div>' +
+      (c.delivery_status === "failed" ? '<button class="btn" data-resend="' + c.id + '">Try again</button>' : "") + '</div>').join("") : '<div class="empty">No rewards claimed yet.</div>';
+    $("clList").innerHTML = d.classes.map(c => '<div class="item"><h3>' + esc(c.label) + '</h3><div class="meta">' + esc(c.topics) + '<br>Registrants ' + esc(c.registrants) + ' · Live attendees ' + esc(c.live_attendees) + ' · Recording ' + esc(c.duration) + ' · Replay ' + esc(c.replay_note) + '</div>' +
+      '<p class="meta">Review link: <b>https://thenailbawse.com/review?c=' + esc(c.id) + '</b><br>Replay: ' + (c.replay_url ? '<a href="' + esc(c.replay_url) + '">' + esc(c.replay_url) + '</a>' : "not set") + '</p>' +
+      '<p class="meta">Replay + review emails to registrants: <b>' + (c.invites_sent_at ? "sent " + pt(c.invites_sent_at) + " (" + c.invites + ")" : c.send_invites ? "sending within a minute" : "not sent") + '</b> · 48-hour reminder: one only, stops when they submit.</p>' +
+      (!c.send_invites && !c.invites_sent_at ? '<button class="btn" data-send="' + esc(c.id) + '">Send replay + review emails to ' + esc(c.signups) + ' registrants</button>' : "") + '</div>').join("");
+    const ins = d.insights;
+    const bars = (title, rows) => '<h2>' + title + '</h2>' + (rows.length ? '<div class="bars">' + rows.map(x => '<div class="brow"><span>' + esc(x[0]) + '</span><i style="width:' + (x[2] * 100) + '%"></i><span>' + x[1] + '</span></div>').join("") + '</div>' : '<div class="empty">No data yet.</div>');
+    $("insBody").innerHTML = bars("Student confidence", ins.confidence) + bars("Experience ratings", ins.overall) + bars("Instructor ratings", ins.instructor) +
+      '<h2>What students asked me to improve</h2>' + (ins.improve.length ? '<div class="list">' + ins.improve.map(x => '<div class="item">' + esc(x) + '</div>').join("") + '</div>' : '<div class="empty">No answers yet.</div>') +
+      '<h2>What they want next</h2>' + (ins.next.length ? '<div class="list">' + ins.next.map(x => '<div class="item">' + esc(x) + '</div>').join("") + '</div>' : '<div class="empty">No answers yet.</div>');
+  }).catch(e => { $("err").textContent = e.message; });
+}
+document.addEventListener("click", e => { const t = e.target;
+  if (t.dataset.vs) api("/api/review/admin/video-status", { v: Number(t.dataset.v), status: t.dataset.vs }).then(load).catch(x => alert(x.message));
+  if (t.dataset.rw) api("/api/review/admin/reward", { id: t.dataset.rw, enabled: Number(t.dataset.on) }).then(load).catch(x => alert(x.message));
+  if (t.dataset.resend) api("/api/review/admin/resend", { id: Number(t.dataset.resend) }).then(load).catch(x => alert(x.message));
+  if (t.dataset.send && confirm("Email the replay + review link to this class's registrants now?")) api("/api/review/admin/send-invites", { id: t.dataset.send }).then(load).catch(x => alert(x.message)); });
+$("rwAdd").addEventListener("click", () => api("/api/review/admin/reward", { title: $("rwTitle").value, description: $("rwDesc").value, hub_view: $("rwView").value }).then(() => { $("rwTitle").value = $("rwDesc").value = $("rwView").value = ""; load(); }).catch(x => alert(x.message)));
+$("aiBtn").addEventListener("click", () => { $("aiBtn").disabled = true; $("aiOut").hidden = false; $("aiOut").textContent = "Reading the real feedback…";
+  api("/api/review/admin/insights-ai").then(r => { $("aiOut").textContent = r.text; }).catch(x => { $("aiOut").textContent = x.message; }).finally(() => { $("aiBtn").disabled = false; }); });
+if (!K) $("err").textContent = "Open this page from your private link."; else load();
+}
+</script>
+</body>
+</html>
