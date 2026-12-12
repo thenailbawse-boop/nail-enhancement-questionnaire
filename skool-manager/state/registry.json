@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "created_at": "2026-11-19",
   "canonical_state_branch": "claude/skool-setup-3dza76",
-  "last_successful_run_utc": "2026-12-07T00:50:00Z",
+  "last_successful_run_utc": "2026-12-12T16:50:00Z",
   "last_successful_run_note": "Mon Nov 23 daily. Gmail read; no new Skool notifications.",
   "runs": [
     {
@@ -246,6 +246,15 @@
       ],
       "external_actions": "none",
       "result": "weekly-2026-12-06.md"
+    },
+    {
+      "at": "2026-12-12T16:50:00Z",
+      "kind": "daily (catch-up Dec 7-12, Skool-only, summary-only)",
+      "sources_read": [
+        "gmail from:skool.com after 2026-12-06 (15 new)"
+      ],
+      "external_actions": "none",
+      "result": "URGENT: Beauty Bawse Club group archive warning (Skool billing failed); AAC membership payment failed"
     }
   ],
   "sources": {
@@ -356,7 +365,22 @@
     "1a24343856944408",
     "1a248879a0ba3469",
     "1a24db2dc32cba09",
-    "1a24c87cd95f8913"
+    "1a24c87cd95f8913",
+    "1a26979398addc37",
+    "1a266c327e82284a",
+    "1a262d24e3bd44de",
+    "1a26200d5940d43f",
+    "1a261d80e3412121",
+    "1a261326ff25581e",
+    "1a260da6c830f677",
+    "1a25ebc63be2dbac",
+    "1a25c090fa3f62f8",
+    "1a25bbf87df04901",
+    "1a256db0c676a6df",
+    "1a256ce0f5765778",
+    "1a256b7525eb3355",
+    "1a2535cf76f972d1",
+    "1a2526d12c070ca4"
   ],
   "draft_queue": [
     {
