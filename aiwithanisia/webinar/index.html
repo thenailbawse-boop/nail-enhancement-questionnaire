@@ -4,71 +4,126 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Live Webinar | Anisia Automates</title>
-<meta name="description" content="Free live webinar from Anisia Automates. COPY TBD.">
+<meta name="description" content="COPY TBD">
 <style>
-  /* Colors are placeholders until Anisia confirms the palette. */
-  :root { --bg: #FFFFFF; --text: #1A1A1A; --accent: #1A1A1A; --muted: #5A5A5A; }
+  /* Anisia Automates palette (confirmed by Anisia): Harvard, Legally, Delta Nu, Snap */
+  :root {
+    --bone:    #E3E2D7;  /* Harvard: page background */
+    --magenta: #E1146C;  /* Legally: primary, headlines, buttons */
+    --pink:    #FF76A8;  /* Delta Nu: cards and blocks */
+    --lime:    #D3DC2A;  /* Snap: accent only */
+    --ink:     #2A0A1E;  /* body text (deep berry, for readability) */
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bone); color: var(--ink); line-height: 1.55; }
+  .serif { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
   .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 48px 0; }
-  .brand { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding-top: 24px; }
-  h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 16px; }
-  h2 { font-size: 1.5rem; margin: 0 0 12px; }
+  section { padding: 56px 0; }
+  .tbd { font-style: italic; opacity: .7; }
+
+  /* ticker: copy is a placeholder until ChatGPT approves it */
+  .ticker { background: var(--magenta); color: var(--lime); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .8rem; padding: 10px 0; text-align: center; }
+
+  header { padding: 24px 0 0; }
+  .brand { font-family: Georgia, serif; font-size: 1.4rem; color: var(--magenta); }
+
+  .hero { background: var(--magenta); color: var(--bone); padding: 48px 0 56px; }
+  .eyebrow { color: var(--lime); font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 12px; }
+  h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1.05; margin: 0 0 16px; }
+  .btn { display: inline-block; background: var(--lime); color: var(--magenta); text-decoration: none; font-weight: 800; padding: 16px 30px; border-radius: 999px; border: 0; font: inherit; cursor: pointer; }
+
+  h2 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(1.8rem, 4.5vw, 2.5rem); line-height: 1.1; color: var(--magenta); margin: 0 0 16px; }
   p { margin: 0 0 16px; }
-  .tbd { color: var(--muted); font-style: italic; }
-  .video { aspect-ratio: 16 / 9; background: #EEE; display: flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--muted); text-align: center; padding: 16px; }
-  form { display: grid; gap: 12px; margin-top: 16px; }
-  input { font: inherit; padding: 14px; border: 1px solid #BBB; border-radius: 8px; }
-  button { font: inherit; font-weight: 700; padding: 14px; background: var(--accent); color: #FFF; border: 0; border-radius: 8px; cursor: pointer; }
-  ul { padding-left: 20px; margin: 0 0 16px; }
-  footer { border-top: 1px solid #DDD; padding: 24px 0; font-size: .9rem; color: var(--muted); }
+
+  /* sign-up box */
+  .signup { background: var(--pink); color: #FFFFFF; padding: 28px; border-radius: 18px; }
+  .signup input { font: inherit; width: 100%; padding: 14px; border: 0; border-radius: 10px; margin-bottom: 10px; }
+  .signup .btn { width: 100%; background: var(--magenta); color: #FFFFFF; }
+  .note { font-size: .85rem; margin-top: 10px; }
+
+  /* cards */
+  .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .card { background: var(--pink); color: #FFFFFF; padding: 22px; border-radius: 16px; }
+  .card .tag { display: inline-block; background: var(--bone); color: var(--magenta); font-weight: 800; font-size: .75rem; letter-spacing: .12em; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+  .card h3 { font-family: Georgia, serif; font-weight: 400; font-size: 1.35rem; margin: 0 0 8px; }
+
+  /* roll call (qualification) */
+  .rollcall label { display: flex; gap: 12px; align-items: flex-start; background: #FFFFFF; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer; }
+  .rollcall input { margin-top: 4px; accent-color: var(--magenta); }
+
+  footer { background: var(--magenta); color: var(--bone); padding: 28px 0; font-size: .9rem; }
 </style>
 </head>
 <body>
 
-<div class="wrap"><div class="brand">Anisia Automates</div></div>
+<div class="ticker">COPY TBD: ticker line</div>
 
-<section>
+<header>
+  <div class="wrap"><div class="brand">Anisia Automates</div></div>
+</header>
+
+<section class="hero" style="margin-top:16px;">
   <div class="wrap">
-    <!-- COPY TBD: headline and promise from ChatGPT's approved copy -->
-    <h1>Free live webinar: hire your first employee.</h1>
-    <p class="tbd">COPY TBD: one-sentence promise.</p>
-    <p><strong>Date:</strong> <span class="tbd">TBD</span> &nbsp;|&nbsp; <strong>Time:</strong> <span class="tbd">TBD</span></p>
+    <p class="eyebrow">COPY TBD: eyebrow</p>
+    <h1>Hire your first employee.</h1>
+    <p class="tbd">COPY TBD: one-sentence promise for the free live webinar.</p>
+    <p class="tbd">Date and time: TBD &nbsp;|&nbsp; Video link: TBD</p>
+    <a class="btn" href="#signup">COPY TBD: button</a>
   </div>
 </section>
 
-<section>
+<section id="signup">
   <div class="wrap">
-    <div class="video">
-      <!-- YouTube Live link TBD. Replace with the live or replay embed once Anisia provides it. -->
-      <span>Webinar video goes here (YouTube Live link TBD)</span>
+    <div class="signup">
+      <p class="tbd" style="color:#FFFFFF; margin-bottom:12px;">COPY TBD: sign-up headline and reason to register.</p>
+      <!-- Form is NOT connected. Destination TBD. -->
+      <form onsubmit="return false;">
+        <input type="text" name="name" placeholder="First name" autocomplete="given-name" required>
+        <input type="email" name="email" placeholder="Email" autocomplete="email" required>
+        <button class="btn" type="submit">COPY TBD: submit button</button>
+      </form>
+      <p class="note tbd" style="color:#FFFFFF;">Sign-up destination TBD. Nothing is saved yet.</p>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Save my seat</h2>
-    <p class="tbd">COPY TBD: short reason to register.</p>
-    <!-- Sign-up destination TBD. Form is not connected yet. -->
-    <form onsubmit="return false;">
-      <input type="text" name="name" placeholder="First name" autocomplete="given-name" required>
-      <input type="email" name="email" placeholder="Email" autocomplete="email" required>
-      <button type="submit">Save my seat</button>
-    </form>
-    <p class="tbd" style="margin-top:12px;">Sign-up is not connected yet. Destination TBD.</p>
+    <h2>COPY TBD: problem headline</h2>
+    <p class="tbd">COPY TBD: short problem description.</p>
   </div>
 </section>
 
-<section>
+<section style="padding-top:0;">
   <div class="wrap">
-    <h2>What you will see</h2>
-    <ul>
-      <li class="tbd">COPY TBD: bullet 1</li>
-      <li class="tbd">COPY TBD: bullet 2</li>
-      <li class="tbd">COPY TBD: bullet 3</li>
-    </ul>
+    <h2>Start where you are</h2>
+    <p class="tbd">COPY TBD: short intro to the four pathways.</p>
+    <div class="cards">
+      <!-- Pathway names from the project brief. Descriptions COPY TBD. -->
+      <div class="card"><span class="tag">DIY</span><h3>Do it yourself</h3><p class="tbd">COPY TBD</p></div>
+      <div class="card"><span class="tag">AIY</span><h3>AI-assisted</h3><p class="tbd">COPY TBD</p></div>
+      <div class="card"><span class="tag">DWY</span><h3>Done with you</h3><p class="tbd">COPY TBD</p></div>
+      <div class="card"><span class="tag">DFY</span><h3>Done for you</h3><p class="tbd">COPY TBD. High-ticket: "custom quote" or "by inquiry" only.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap rollcall">
+    <h2>COPY TBD: qualification headline</h2>
+    <p class="tbd">COPY TBD: instructions. Each choice routes the visitor to a pathway.</p>
+    <!-- Qualification choices and routing: COPY TBD, routing TBD. -->
+    <label><input type="checkbox" name="q1"> <span class="tbd">COPY TBD: qualification choice 1</span></label>
+    <label><input type="checkbox" name="q2"> <span class="tbd">COPY TBD: qualification choice 2</span></label>
+    <label><input type="checkbox" name="q3"> <span class="tbd">COPY TBD: qualification choice 3</span></label>
+    <label><input type="checkbox" name="q4"> <span class="tbd">COPY TBD: qualification choice 4</span></label>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <h2>COPY TBD: speaker headline</h2>
+    <p class="tbd">COPY TBD: speaker bio.</p>
   </div>
 </section>
 
