@@ -8,122 +8,180 @@
 <style>
   /* Anisia Automates palette (confirmed by Anisia): Harvard, Legally, Delta Nu, Snap */
   :root {
-    --bone:    #E3E2D7;  /* Harvard: page background */
-    --magenta: #E1146C;  /* Legally: primary, headlines, buttons */
-    --pink:    #FF76A8;  /* Delta Nu: cards and blocks */
-    --lime:    #D3DC2A;  /* Snap: accent only */
-    --ink:     #2A0A1E;  /* body text (deep berry, for readability) */
+    --bone:    #E3E2D7;  /* Harvard */
+    --magenta: #E1146C;  /* Legally */
+    --pink:    #FF76A8;  /* Delta Nu */
+    --lime:    #D3DC2A;  /* Snap */
+    --ink:     #2A0A1E;  /* readable body text */
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bone); color: var(--ink); line-height: 1.55; }
-  .serif { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 56px 0; }
-  .tbd { font-style: italic; opacity: .7; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bone); color: var(--ink); line-height: 1.5; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 48px 0; }
+  .tbd { font-style: italic; opacity: .75; }
+  .caps { text-transform: uppercase; font-weight: 900; letter-spacing: -.01em; line-height: .95; color: var(--magenta); }
 
-  /* ticker: copy is a placeholder until ChatGPT approves it */
-  .ticker { background: var(--magenta); color: var(--lime); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .8rem; padding: 10px 0; text-align: center; }
+  /* ticker */
+  .ticker { background: var(--magenta); color: var(--lime); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .75rem; padding: 10px 0; text-align: center; white-space: nowrap; overflow: hidden; }
 
-  header { padding: 24px 0 0; }
-  .brand { font-family: Georgia, serif; font-size: 1.4rem; color: var(--magenta); }
+  header { padding: 20px 0 8px; }
+  .brand { font-weight: 900; text-transform: uppercase; letter-spacing: .04em; color: var(--magenta); }
 
-  .hero { background: var(--magenta); color: var(--bone); padding: 48px 0 56px; }
-  .eyebrow { color: var(--lime); font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 12px; }
-  h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1.05; margin: 0 0 16px; }
-  .btn { display: inline-block; background: var(--lime); color: var(--magenta); text-decoration: none; font-weight: 800; padding: 16px 30px; border-radius: 999px; border: 0; font: inherit; cursor: pointer; }
+  /* hero */
+  .hero h1 { font-size: clamp(3rem, 12vw, 5.2rem); margin: 0 0 18px; }
+  .hero .sub { font-size: 1.1rem; margin: 0 0 22px; }
+  .pill { display: inline-block; background: var(--magenta); color: var(--bone); font-weight: 800; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; margin-bottom: 18px; }
+  .btn { display: inline-block; background: var(--magenta); color: #FFFFFF; font-weight: 900; text-transform: uppercase; padding: 18px 26px; border-radius: 16px; border: 0; font: inherit; cursor: pointer; text-decoration: none; }
 
-  h2 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(1.8rem, 4.5vw, 2.5rem); line-height: 1.1; color: var(--magenta); margin: 0 0 16px; }
-  p { margin: 0 0 16px; }
+  /* sign-up */
+  .signup { background: var(--pink); color: #FFFFFF; padding: 26px; border-radius: 22px; }
+  .signup h2 { color: #FFFFFF; font-size: 2.2rem; margin: 0 0 12px; }
+  .signup input { font: inherit; width: 100%; padding: 14px; border: 0; border-radius: 12px; margin-bottom: 10px; }
+  .signup .btn { width: 100%; background: var(--lime); color: var(--magenta); }
 
-  /* sign-up box */
-  .signup { background: var(--pink); color: #FFFFFF; padding: 28px; border-radius: 18px; }
-  .signup input { font: inherit; width: 100%; padding: 14px; border: 0; border-radius: 10px; margin-bottom: 10px; }
-  .signup .btn { width: 100%; background: var(--magenta); color: #FFFFFF; }
-  .note { font-size: .85rem; margin-top: 10px; }
+  /* chat demo (placeholder, not a real product screen) */
+  .chat { background: #FFFFFF; border-radius: 22px; padding: 22px; box-shadow: 8px 8px 0 var(--lime); }
+  .bubble { border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; max-width: 85%; font-size: .95rem; }
+  .bubble.them { background: var(--bone); }
+  .bubble.me { background: var(--pink); color: #FFFFFF; margin-left: auto; }
+  .bubble.agent { background: var(--magenta); color: #FFFFFF; }
 
-  /* cards */
-  .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
-  .card { background: var(--pink); color: #FFFFFF; padding: 22px; border-radius: 16px; }
-  .card .tag { display: inline-block; background: var(--bone); color: var(--magenta); font-weight: 800; font-size: .75rem; letter-spacing: .12em; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
-  .card h3 { font-family: Georgia, serif; font-weight: 400; font-size: 1.35rem; margin: 0 0 8px; }
+  /* numbered steps */
+  .steps { display: grid; gap: 14px; }
+  .step { background: #FFFFFF; border-radius: 18px; padding: 18px 20px; display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: start; }
+  .step .n { font-weight: 900; font-size: 2.2rem; color: var(--magenta); line-height: 1; }
+  .step h3 { margin: 0 0 4px; font-size: 1.1rem; text-transform: uppercase; font-weight: 900; }
+  .step p { margin: 0; font-size: .95rem; }
 
-  /* roll call (qualification) */
-  .rollcall label { display: flex; gap: 12px; align-items: flex-start; background: #FFFFFF; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer; }
-  .rollcall input { margin-top: 4px; accent-color: var(--magenta); }
+  /* before / after */
+  .ba { display: grid; gap: 10px; }
+  .ba .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ba .before { background: var(--bone); border-radius: 14px; padding: 14px; font-size: .9rem; opacity: .75; }
+  .ba .after { background: var(--lime); border-radius: 14px; padding: 14px; font-size: .9rem; font-weight: 700; }
+  .ba .label { font-size: .7rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
 
-  footer { background: var(--magenta); color: var(--bone); padding: 28px 0; font-size: .9rem; }
+  /* roll call */
+  .roll label { display: flex; gap: 12px; align-items: center; background: #FFFFFF; border-radius: 16px; padding: 16px; margin-bottom: 10px; cursor: pointer; font-weight: 600; }
+  .roll input { width: 20px; height: 20px; accent-color: var(--magenta); flex: 0 0 auto; }
+
+  /* pathways */
+  .paths { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+  .path { background: var(--magenta); color: #FFFFFF; border-radius: 18px; padding: 20px; }
+  .path .code { font-weight: 900; font-size: 2rem; line-height: 1; color: var(--lime); }
+  .path h3 { margin: 8px 0 6px; font-size: 1rem; text-transform: uppercase; font-weight: 900; }
+  .path p { margin: 0; font-size: .85rem; }
+
+  .speaker { display: grid; gap: 14px; grid-template-columns: 110px 1fr; align-items: center; }
+  .avatar { width: 110px; height: 110px; border-radius: 50%; background: var(--pink); display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: .75rem; text-align: center; padding: 8px; }
+
+  footer { background: var(--ink); color: var(--bone); padding: 28px 0; font-size: .85rem; }
+  @media (max-width: 520px) { .paths { grid-template-columns: 1fr; } .speaker { grid-template-columns: 1fr; justify-items: start; } }
 </style>
 </head>
 <body>
 
-<div class="ticker">COPY TBD: ticker line</div>
+<div class="ticker">COPY TBD: ticker &nbsp;•&nbsp; COPY TBD: ticker &nbsp;•&nbsp; COPY TBD: ticker</div>
 
 <header>
   <div class="wrap"><div class="brand">Anisia Automates</div></div>
 </header>
 
-<section class="hero" style="margin-top:16px;">
+<section class="hero">
   <div class="wrap">
-    <p class="eyebrow">COPY TBD: eyebrow</p>
-    <h1>Hire your first employee.</h1>
-    <p class="tbd">COPY TBD: one-sentence promise for the free live webinar.</p>
-    <p class="tbd">Date and time: TBD &nbsp;|&nbsp; Video link: TBD</p>
+    <span class="pill">COPY TBD: pill</span>
+    <h1 class="caps">Hire your first employee.</h1>
+    <p class="sub tbd">COPY TBD: one-sentence promise.</p>
+    <p class="tbd">Date: TBD &nbsp;•&nbsp; Video link: TBD</p>
     <a class="btn" href="#signup">COPY TBD: button</a>
   </div>
 </section>
 
-<section id="signup">
+<section id="signup" style="padding-top:0;">
   <div class="wrap">
     <div class="signup">
-      <p class="tbd" style="color:#FFFFFF; margin-bottom:12px;">COPY TBD: sign-up headline and reason to register.</p>
+      <h2 class="caps" style="color:#FFFFFF;">COPY TBD: sign-up headline</h2>
+      <p class="tbd" style="color:#FFFFFF;">COPY TBD: reason to register.</p>
       <!-- Form is NOT connected. Destination TBD. -->
       <form onsubmit="return false;">
         <input type="text" name="name" placeholder="First name" autocomplete="given-name" required>
         <input type="email" name="email" placeholder="Email" autocomplete="email" required>
-        <button class="btn" type="submit">COPY TBD: submit button</button>
+        <button class="btn" type="submit">COPY TBD: submit</button>
       </form>
-      <p class="note tbd" style="color:#FFFFFF;">Sign-up destination TBD. Nothing is saved yet.</p>
+      <p class="tbd" style="color:#FFFFFF; font-size:.85rem; margin-top:10px;">Sign-up destination TBD. Nothing is saved yet.</p>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>COPY TBD: problem headline</h2>
-    <p class="tbd">COPY TBD: short problem description.</p>
-  </div>
-</section>
-
-<section style="padding-top:0;">
-  <div class="wrap">
-    <h2>Start where you are</h2>
-    <p class="tbd">COPY TBD: short intro to the four pathways.</p>
-    <div class="cards">
-      <!-- Pathway names from the project brief. Descriptions COPY TBD. -->
-      <div class="card"><span class="tag">DIY</span><h3>Do it yourself</h3><p class="tbd">COPY TBD</p></div>
-      <div class="card"><span class="tag">AIY</span><h3>AI-assisted</h3><p class="tbd">COPY TBD</p></div>
-      <div class="card"><span class="tag">DWY</span><h3>Done with you</h3><p class="tbd">COPY TBD</p></div>
-      <div class="card"><span class="tag">DFY</span><h3>Done for you</h3><p class="tbd">COPY TBD. High-ticket: "custom quote" or "by inquiry" only.</p></div>
+    <h2 class="caps" style="font-size:2.4rem;">COPY TBD: problem headline</h2>
+    <div class="chat">
+      <div class="bubble them">Example (placeholder): raw video from today's work</div>
+      <div class="bubble me">COPY TBD: request</div>
+      <div class="bubble agent">COPY TBD: result</div>
+      <p class="tbd" style="font-size:.8rem; margin:8px 0 0;">Example only. Not a real product screen.</p>
     </div>
   </div>
 </section>
 
 <section style="padding-top:0;">
-  <div class="wrap rollcall">
-    <h2>COPY TBD: qualification headline</h2>
-    <p class="tbd">COPY TBD: instructions. Each choice routes the visitor to a pathway.</p>
-    <!-- Qualification choices and routing: COPY TBD, routing TBD. -->
-    <label><input type="checkbox" name="q1"> <span class="tbd">COPY TBD: qualification choice 1</span></label>
-    <label><input type="checkbox" name="q2"> <span class="tbd">COPY TBD: qualification choice 2</span></label>
-    <label><input type="checkbox" name="q3"> <span class="tbd">COPY TBD: qualification choice 3</span></label>
-    <label><input type="checkbox" name="q4"> <span class="tbd">COPY TBD: qualification choice 4</span></label>
+  <div class="wrap">
+    <h2 class="caps" style="font-size:2.4rem;">What you'll learn</h2>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><div><h3>COPY TBD</h3><p class="tbd">COPY TBD</p></div></div>
+      <div class="step"><div class="n">02</div><div><h3>COPY TBD</h3><p class="tbd">COPY TBD</p></div></div>
+      <div class="step"><div class="n">03</div><div><h3>COPY TBD</h3><p class="tbd">COPY TBD</p></div></div>
+      <div class="step"><div class="n">04</div><div><h3>COPY TBD</h3><p class="tbd">COPY TBD</p></div></div>
+    </div>
   </div>
 </section>
 
 <section style="padding-top:0;">
   <div class="wrap">
-    <h2>COPY TBD: speaker headline</h2>
-    <p class="tbd">COPY TBD: speaker bio.</p>
+    <h2 class="caps" style="font-size:2.4rem;">Start where you are</h2>
+    <div class="paths">
+      <!-- Pathway names from the project brief. Descriptions COPY TBD. -->
+      <div class="path"><div class="code">DIY</div><h3>Do it yourself</h3><p class="tbd">COPY TBD</p></div>
+      <div class="path"><div class="code">AIY</div><h3>AI-assisted</h3><p class="tbd">COPY TBD</p></div>
+      <div class="path"><div class="code">DWY</div><h3>Done with you</h3><p class="tbd">COPY TBD</p></div>
+      <div class="path"><div class="code">DFY</div><h3>Done for you</h3><p class="tbd">COPY TBD. High-ticket: "custom quote" or "by inquiry" only.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="ba">
+      <div class="row">
+        <div class="before"><div class="label">Before</div>COPY TBD</div>
+        <div class="after"><div class="label">With your agent</div>COPY TBD</div>
+      </div>
+      <div class="row">
+        <div class="before"><div class="label">Before</div>COPY TBD</div>
+        <div class="after"><div class="label">With your agent</div>COPY TBD</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap roll">
+    <h2 class="caps" style="font-size:2.4rem;">COPY TBD: roll call headline</h2>
+    <p class="tbd">COPY TBD: instructions. Each choice routes to a pathway. Routing TBD.</p>
+    <label><input type="checkbox" name="q1"> <span class="tbd">COPY TBD: choice 1</span></label>
+    <label><input type="checkbox" name="q2"> <span class="tbd">COPY TBD: choice 2</span></label>
+    <label><input type="checkbox" name="q3"> <span class="tbd">COPY TBD: choice 3</span></label>
+    <label><input type="checkbox" name="q4"> <span class="tbd">COPY TBD: choice 4</span></label>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap speaker">
+    <div class="avatar">Photo TBD</div>
+    <div>
+      <h2 class="caps" style="font-size:2rem;">COPY TBD: speaker</h2>
+      <p class="tbd">COPY TBD: speaker bio.</p>
+    </div>
   </div>
 </section>
 
