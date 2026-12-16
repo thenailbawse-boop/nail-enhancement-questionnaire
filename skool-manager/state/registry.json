@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "created_at": "2026-11-19",
   "canonical_state_branch": "claude/skool-setup-3dza76",
-  "last_successful_run_utc": "2026-12-15T16:50:00Z",
+  "last_successful_run_utc": "2026-12-16T16:50:00Z",
   "last_successful_run_note": "Mon Nov 23 daily. Gmail read; no new Skool notifications.",
   "runs": [
     {
@@ -291,6 +291,15 @@
       ],
       "external_actions": "none",
       "result": "AAC membership will be canceled soon (billing); BBC archive about Dec 17; Tiff carousels post"
+    },
+    {
+      "at": "2026-12-16T16:50:00Z",
+      "kind": "daily (Skool-only, summary-only)",
+      "sources_read": [
+        "gmail from:skool.com after 2026-12-14 (3 new)"
+      ],
+      "external_actions": "none",
+      "result": "AAC live agent session post; Social Club plug-in post; Synthesizer admin post (not her group); billing still open"
     }
   ],
   "sources": {
@@ -422,7 +431,10 @@
     "1a2709731e7ace55",
     "1a270968a09da073",
     "1a277a2bef4d3969",
-    "1a276f9d0b42be60"
+    "1a276f9d0b42be60",
+    "1a27f61dbd1bf911",
+    "1a27d36f8e5986f2",
+    "1a27a9ea2da48cae"
   ],
   "draft_queue": [
     {
