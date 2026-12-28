@@ -4,7 +4,7 @@
   "timezone": "America/Los_Angeles",
   "created_at": "2026-11-19",
   "canonical_state_branch": "claude/skool-setup-3dza76",
-  "last_successful_run_utc": "2026-12-27T16:50:00Z",
+  "last_successful_run_utc": "2026-12-28T00:50:00Z",
   "last_successful_run_note": "Mon Nov 23 daily. Gmail read; no new Skool notifications.",
   "runs": [
     {
@@ -408,6 +408,15 @@
       ],
       "external_actions": "none",
       "result": "Social Club Christmas post; ABWAI weekly digest; BBC archived; AAC membership canceled"
+    },
+    {
+      "at": "2026-12-28T00:50:00Z",
+      "kind": "weekly (Skool-only, summary-only)",
+      "sources_read": [
+        "gmail from:skool.com after 2026-12-25 (1 new)"
+      ],
+      "external_actions": "none",
+      "result": "weekly summary Dec 21-27; BBC archived; AAC membership canceled; Mon Dec 28 Mindset Mastery 5pm PT"
     }
   ],
   "sources": {
@@ -564,7 +573,8 @@
     "1a2a9433cdd7e953",
     "1a2aeba14df5b1d1",
     "1a2b83dba07749cb",
-    "1a2b4c793aac3717"
+    "1a2b4c793aac3717",
+    "1a2b8b79416452e2"
   ],
   "draft_queue": [
     {
